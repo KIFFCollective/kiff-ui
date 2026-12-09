@@ -50,6 +50,25 @@
         {/each}
       </div>
 
+      <h2 style="margin-block:var(--kiff-space-7) var(--kiff-space-3)">Both themes, side by side</h2>
+      <p class="kiff-text-muted">Each panel forces a theme with <code>data-theme</code>. The chart colours come from the same variables.</p>
+      <div class="kiff-grid" style="--kiff-grid-min:min(100%,28rem)">
+        {#each ["light", "dark"] as theme (theme)}
+          <div data-theme={theme} class="panel">
+            <LineChart data={requests} x="day" y={["total", "cached"]} label="Requests per day, {theme} theme" yLabel="Requests (thousands)" formatY={k} table={false} />
+          </div>
+        {/each}
+      </div>
     </div>
   </Section>
 </SiteShell>
+
+<style>
+  .panel {
+    padding: var(--kiff-space-5);
+    background: var(--kiff-surface);
+    color: var(--kiff-text);
+    border: 1px solid var(--kiff-border);
+    border-radius: var(--kiff-radius-lg);
+  }
+</style>

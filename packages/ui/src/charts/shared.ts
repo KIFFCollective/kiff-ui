@@ -29,6 +29,8 @@ export interface ChartProps<T extends Row = Row> {
   table?: boolean;
   /** Series order and colour order. Default: order of first appearance. */
   seriesOrder?: readonly string[];
+  /** Line and area charts: give each series its own dash. Default true. */
+  patterns?: boolean;
 }
 
 export interface PointRow {

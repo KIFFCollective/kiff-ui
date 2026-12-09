@@ -8,11 +8,11 @@
     /** "line" (default), "area" (stacked), "bar" (grouped) or "stacked-bar". */
     kind?: Kind;
   }
-  let { data, x, y, series, label, description, xLabel, yLabel, formatY = numberFormat, height = 280, initialWidth = 560, table = true, seriesOrder, kind = "line" }: Props = $props();
+  let { data, x, y, series, label, description, xLabel, yLabel, formatY = numberFormat, height = 280, initialWidth = 560, table = true, seriesOrder, kind = "line", patterns = true }: Props = $props();
 
   const points = $derived(toPoints({ data, x, y, series }));
   const names = $derived(seriesOf(points, seriesOrder));
-  const definition = $derived(cartesian({ kind, points, series: names, xLabel, yLabel, formatY }));
+  const definition = $derived(cartesian({ kind, points, series: names, xLabel, yLabel, formatY, patterns }));
 </script>
 
 <ChartFrame {label} {points} xs={xValuesOf(points)} series={names} {formatY} {table} xHeader={xLabel ?? x}>
