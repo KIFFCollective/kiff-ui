@@ -1,3 +1,4 @@
+// How this works and how to tweak the colours: docs/COLOURS.md
 // Generates src/css/tokens-colors.css: six 12-step colour scales (neutral, accent,
 // success, warning, danger, info) with matching light and dark values, plus the
 // chart palettes. Run with `pnpm colors`. The output is committed, so apps never need
