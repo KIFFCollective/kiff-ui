@@ -32,6 +32,7 @@
 
 /* The scrolling region is focusable so keyboard users can scroll it sideways. */
 .kiff-datatable__scroll {
+  position: relative;
   overflow: auto;
   max-block-size: var(--kiff-table-max-height, none);
   background: var(--kiff-surface);
@@ -58,6 +59,9 @@
   position: sticky;
   inset-block-start: 0;
   z-index: 1;
+}
+.kiff-datatable tbody th {
+  color: var(--kiff-text);
 }
 .kiff-datatable tbody tr:last-child > * {
   border-block-end: 0;
@@ -90,29 +94,22 @@
   text-decoration: underline;
 }
 .kiff-sortlink__arrow {
-  inline-size: 0.6rem;
-  block-size: 0.9rem;
   flex: none;
-  opacity: 0.45;
-  background:
-    linear-gradient(currentColor, currentColor) 50% 0 / 2px 100% no-repeat,
-    conic-gradient(from -45deg at 50% 0, transparent 90deg, currentColor 0) 50% 0 / 100% 50% no-repeat,
-    conic-gradient(from 135deg at 50% 100%, transparent 90deg, currentColor 0) 50% 100% / 100% 50% no-repeat;
+  opacity: 0.5;
+  line-height: 1;
 }
-th[aria-sort="ascending"] .kiff-sortlink__arrow,
-th[aria-sort="descending"] .kiff-sortlink__arrow {
+.kiff-sortlink__arrow::before {
+  content: "↕";
+}
+th[aria-sort] .kiff-sortlink__arrow {
   opacity: 1;
   color: var(--kiff-accent-11);
 }
-th[aria-sort="ascending"] .kiff-sortlink__arrow {
-  background:
-    linear-gradient(currentColor, currentColor) 50% 0 / 2px 100% no-repeat,
-    conic-gradient(from -45deg at 50% 0, transparent 90deg, currentColor 0) 50% 0 / 100% 50% no-repeat;
+th[aria-sort="ascending"] .kiff-sortlink__arrow::before {
+  content: "↑";
 }
-th[aria-sort="descending"] .kiff-sortlink__arrow {
-  background:
-    linear-gradient(currentColor, currentColor) 50% 0 / 2px 100% no-repeat,
-    conic-gradient(from 135deg at 50% 100%, transparent 90deg, currentColor 0) 50% 100% / 100% 50% no-repeat;
+th[aria-sort="descending"] .kiff-sortlink__arrow::before {
+  content: "↓";
 }
 th[aria-sort] {
   color: var(--kiff-text);

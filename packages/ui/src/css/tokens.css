@@ -12,10 +12,10 @@
 :root {
   color-scheme: light dark;
 }
-:root[data-theme="light"] {
+[data-theme="light"] {
   color-scheme: light;
 }
-:root[data-theme="dark"] {
+[data-theme="dark"] {
   color-scheme: dark;
 }
 
@@ -23,7 +23,10 @@
   /* ---- Colour, by meaning. Components use these, not the raw scale steps. ---- */
   --kiff-bg: light-dark(var(--kiff-neutral-2), var(--kiff-neutral-1)); /* page */
   --kiff-surface: light-dark(var(--kiff-neutral-1), var(--kiff-neutral-2)); /* cards, inputs */
-  --kiff-surface-raised: light-dark(var(--kiff-neutral-1), var(--kiff-neutral-3)); /* menus, dialogs */
+  --kiff-surface-raised: light-dark(
+    var(--kiff-neutral-1),
+    var(--kiff-neutral-3)
+  ); /* menus, dialogs */
   --kiff-surface-hover: var(--kiff-neutral-3);
   --kiff-surface-active: var(--kiff-neutral-4);
 
@@ -61,7 +64,8 @@
   --kiff-gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
 
   /* ---- Type. Fonts are the system's own, so there is nothing to download. ---- */
-  --kiff-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --kiff-font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --kiff-font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
 
   /* Fluid type scale (Utopia style): 360px to 1280px viewport, base 16px to 18px,

@@ -64,7 +64,7 @@
   border: 2px solid var(--kiff-accent);
   box-shadow: var(--kiff-shadow-md);
 }
-.kiff-tier h3 {
+.kiff-tier h2 {
   font-size: var(--kiff-text-lg);
   margin: 0;
   display: flex;
@@ -124,6 +124,7 @@
 
 /* Feature comparison: a real table, scrollable on narrow screens. */
 .kiff-compare-wrap {
+  position: relative; /* keeps visually-hidden text inside the scroll area */
   overflow-x: auto;
   border: var(--kiff-border-width) solid var(--kiff-border);
   border-radius: var(--kiff-radius-lg);

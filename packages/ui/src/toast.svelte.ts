@@ -18,7 +18,12 @@ class ToastStore {
   items = $state<ToastItem[]>([]);
   #next = 1;
 
-  show(input: { title: string; description?: string; variant?: ToastVariant; duration?: number }): number {
+  show(input: {
+    title: string;
+    description?: string;
+    variant?: ToastVariant;
+    duration?: number;
+  }): number {
     const id = this.#next++;
     this.items.push({ variant: "neutral", duration: 6000, ...input, id });
     return id;

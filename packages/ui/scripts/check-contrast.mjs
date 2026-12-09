@@ -11,13 +11,18 @@ const css = readFileSync(new URL("../src/css/tokens-colors.css", import.meta.url
 
 // Split "light-dark(A, B)" where A and B may contain commas-free oklch() or hex values.
 const tokens = {};
-for (const m of css.matchAll(/--kiff-([\w-]+): light-dark\((.+?), (oklch\(.+?\)|#[0-9a-f]{6})\);/g)) {
+for (const m of css.matchAll(
+  /--kiff-([\w-]+): light-dark\((.+?), (oklch\(.+?\)|#[0-9a-f]{6})\);/g,
+)) {
   tokens[m[1]] = { light: m[2].trim(), dark: m[3].trim() };
 }
 
 function lum(value) {
   if (value.startsWith("#")) return luminanceHex(value);
-  const [L, C, H] = value.match(/oklch\(([\d.]+) ([\d.]+) ([\d.]+)\)/).slice(1).map(Number);
+  const [L, C, H] = value
+    .match(/oklch\(([\d.]+) ([\d.]+) ([\d.]+)\)/)
+    .slice(1)
+    .map(Number);
   return luminanceOklch(L, C, H);
 }
 const ratio = (fg, bg, mode) => contrast(lum(tokens[fg][mode]), lum(tokens[bg][mode]));
@@ -65,10 +70,16 @@ const lines = [
   "",
   "| Pair | Needs | Light | Dark | Pass |",
   "| --- | --- | --- | --- | --- |",
-  ...rows.map((r) => `| ${r.label} | ${r.min}:1 | ${r.l.toFixed(2)} | ${r.d.toFixed(2)} | ${r.ok ? "yes" : "**NO**"} |`),
+  ...rows.map(
+    (r) =>
+      `| ${r.label} | ${r.min}:1 | ${r.l.toFixed(2)} | ${r.d.toFixed(2)} | ${r.ok ? "yes" : "**NO**"} |`,
+  ),
   "",
 ];
-writeFileSync(fileURLToPath(new URL("../../../docs/CONTRAST.md", import.meta.url)), lines.join("\n"));
+writeFileSync(
+  fileURLToPath(new URL("../../../docs/CONTRAST.md", import.meta.url)),
+  lines.join("\n"),
+);
 for (const r of rows.filter((r) => !r.ok)) {
   console.log(`FAIL ${r.label}: light ${r.l.toFixed(2)}, dark ${r.d.toFixed(2)} (needs ${r.min})`);
 }

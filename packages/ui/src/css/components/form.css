@@ -28,7 +28,8 @@
   color: var(--kiff-danger-11);
   font-weight: var(--kiff-weight-medium);
 }
-.kiff-field[data-invalid] :is(input, textarea, select, [data-select-trigger], [data-combobox-input]) {
+.kiff-field[data-invalid]
+  :is(input, textarea, select, [data-select-trigger], [data-combobox-input]) {
   border-color: var(--kiff-danger-9);
   border-width: 2px;
 }

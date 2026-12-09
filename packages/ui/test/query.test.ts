@@ -9,16 +9,33 @@ import {
   type TableQuery,
 } from "../src/table/query.ts";
 
-const options = { sortable: ["name", "age"], defaultSort: "name", defaultDir: "asc", sizes: [10, 25, 50] } as const;
+const options = {
+  sortable: ["name", "age"],
+  defaultSort: "name",
+  defaultDir: "asc",
+  sizes: [10, 25, 50],
+} as const;
 
 describe("parseTableQuery", () => {
   it("returns the defaults for an empty query", () => {
-    expect(parseTableQuery("", options)).toEqual({ sort: "name", dir: "asc", q: "", page: 1, size: 10 });
+    expect(parseTableQuery("", options)).toEqual({
+      sort: "name",
+      dir: "asc",
+      q: "",
+      page: 1,
+      size: 10,
+    });
   });
 
   it("reads every parameter from a URL", () => {
     const url = new URL("https://example.com/people?sort=age&dir=desc&q=%20ada%20&page=3&size=25");
-    expect(parseTableQuery(url, options)).toEqual({ sort: "age", dir: "desc", q: "ada", page: 3, size: 25 });
+    expect(parseTableQuery(url, options)).toEqual({
+      sort: "age",
+      dir: "desc",
+      q: "ada",
+      page: 3,
+      size: 25,
+    });
   });
 
   it("accepts a path with a query, a bare query string, URLSearchParams and a plain object", () => {
@@ -38,7 +55,11 @@ describe("parseTableQuery", () => {
   });
 
   it("falls back when direction, page or size are invalid", () => {
-    expect(parseTableQuery("?dir=sideways&page=-2&size=7", options)).toMatchObject({ dir: "asc", page: 1, size: 10 });
+    expect(parseTableQuery("?dir=sideways&page=-2&size=7", options)).toMatchObject({
+      dir: "asc",
+      page: 1,
+      size: 10,
+    });
     expect(parseTableQuery("?page=abc", options).page).toBe(1);
     expect(parseTableQuery("?page=1.5", options).page).toBe(1);
     expect(parseTableQuery("?page=0", options).page).toBe(1);
@@ -50,7 +71,9 @@ describe("parseTableQuery", () => {
 
   it("limits the search text length", () => {
     expect(parseTableQuery({ q: "x".repeat(500) }, options).q).toHaveLength(100);
-    expect(parseTableQuery({ q: "x".repeat(500) }, { ...options, maxQueryLength: 5 }).q).toBe("xxxxx");
+    expect(parseTableQuery({ q: "x".repeat(500) }, { ...options, maxQueryLength: 5 }).q).toBe(
+      "xxxxx",
+    );
   });
 
   it("allows any sort key when no list is given", () => {
@@ -66,12 +89,18 @@ describe("buildTableHref", () => {
   });
 
   it("leaves out values that equal the defaults", () => {
-    expect(buildTableHref("/people", base, { sort: "name", dir: "asc", size: 10 }, options)).toBe("/people");
+    expect(buildTableHref("/people", base, { sort: "name", dir: "asc", size: 10 }, options)).toBe(
+      "/people",
+    );
   });
 
   it("adds changed values", () => {
-    expect(buildTableHref("/people", base, { sort: "age", dir: "desc" }, options)).toBe("/people?sort=age&dir=desc");
-    expect(buildTableHref("/people", base, { q: "ada lovelace" }, options)).toBe("/people?q=ada+lovelace");
+    expect(buildTableHref("/people", base, { sort: "age", dir: "desc" }, options)).toBe(
+      "/people?sort=age&dir=desc",
+    );
+    expect(buildTableHref("/people", base, { q: "ada lovelace" }, options)).toBe(
+      "/people?q=ada+lovelace",
+    );
     expect(buildTableHref("/people", base, { size: 25 }, options)).toBe("/people?size=25");
   });
 
@@ -84,7 +113,9 @@ describe("buildTableHref", () => {
 
   it("keeps the other values when only the page changes", () => {
     const state: TableQuery = { sort: "age", dir: "desc", q: "ada", page: 1, size: 25 };
-    expect(buildTableHref("/p", state, { page: 3 }, options)).toBe("/p?sort=age&dir=desc&q=ada&page=3&size=25");
+    expect(buildTableHref("/p", state, { page: 3 }, options)).toBe(
+      "/p?sort=age&dir=desc&q=ada&page=3&size=25",
+    );
   });
 
   it("keeps the direction of the default sort when it is not the default direction", () => {
@@ -92,7 +123,9 @@ describe("buildTableHref", () => {
   });
 
   it("drops the direction when nothing is sorted", () => {
-    expect(buildTableHref("/p", { ...base, sort: null }, { dir: "desc" }, { sizes: [10] })).toBe("/p");
+    expect(buildTableHref("/p", { ...base, sort: null }, { dir: "desc" }, { sizes: [10] })).toBe(
+      "/p",
+    );
   });
 
   it("encodes special characters", () => {
@@ -152,27 +185,56 @@ describe("applyTableQuery", () => {
     { name: "Margaret", age: 87, city: "Boston" },
     { name: "Alan", age: 41, city: "London" },
   ];
-  const q = (changes: Partial<TableQuery> = {}): TableQuery => ({ sort: null, dir: "asc", q: "", page: 1, size: 10, ...changes });
+  const q = (changes: Partial<TableQuery> = {}): TableQuery => ({
+    sort: null,
+    dir: "asc",
+    q: "",
+    page: 1,
+    size: 10,
+    ...changes,
+  });
   const opts = { searchKeys: ["name", "city"] } as const;
 
   it("keeps source order when there is no sort", () => {
-    expect(applyTableQuery(people, q(), opts).rows.map((r) => r.name)).toEqual(["Ada", "grace", "Linus", "Margaret", "Alan"]);
+    expect(applyTableQuery(people, q(), opts).rows.map((r) => r.name)).toEqual([
+      "Ada",
+      "grace",
+      "Linus",
+      "Margaret",
+      "Alan",
+    ]);
   });
 
   it("sorts text without regard to case, and numbers as numbers", () => {
-    expect(applyTableQuery(people, q({ sort: "name" }), opts).rows.map((r) => r.name)).toEqual(["Ada", "Alan", "grace", "Linus", "Margaret"]);
-    expect(applyTableQuery(people, q({ sort: "age", dir: "desc" }), opts).rows.map((r) => r.age)).toEqual([87, 85, 55, 41, 36]);
+    expect(applyTableQuery(people, q({ sort: "name" }), opts).rows.map((r) => r.name)).toEqual([
+      "Ada",
+      "Alan",
+      "grace",
+      "Linus",
+      "Margaret",
+    ]);
+    expect(
+      applyTableQuery(people, q({ sort: "age", dir: "desc" }), opts).rows.map((r) => r.age),
+    ).toEqual([87, 85, 55, 41, 36]);
   });
 
   it("sorts numbers inside text naturally", () => {
     const rows = [{ v: "item 10" }, { v: "item 2" }, { v: "item 1" }];
-    expect(applyTableQuery(rows, q({ sort: "v" }), { searchKeys: ["v"] }).rows.map((r) => r.v)).toEqual(["item 1", "item 2", "item 10"]);
+    expect(
+      applyTableQuery(rows, q({ sort: "v" }), { searchKeys: ["v"] }).rows.map((r) => r.v),
+    ).toEqual(["item 1", "item 2", "item 10"]);
   });
 
   it("puts empty values last in both directions", () => {
     const rows = [{ v: 2 }, { v: null }, { v: 1 }];
-    expect(applyTableQuery(rows, q({ sort: "v" }), { searchKeys: ["v"] }).rows.map((r) => r.v)).toEqual([1, 2, null]);
-    expect(applyTableQuery(rows, q({ sort: "v", dir: "desc" }), { searchKeys: ["v"] }).rows.map((r) => r.v)).toEqual([2, 1, null]);
+    expect(
+      applyTableQuery(rows, q({ sort: "v" }), { searchKeys: ["v"] }).rows.map((r) => r.v),
+    ).toEqual([1, 2, null]);
+    expect(
+      applyTableQuery(rows, q({ sort: "v", dir: "desc" }), { searchKeys: ["v"] }).rows.map(
+        (r) => r.v,
+      ),
+    ).toEqual([2, 1, null]);
   });
 
   it("filters on the search keys, ignoring case", () => {
@@ -199,7 +261,11 @@ describe("applyTableQuery", () => {
   });
 
   it("returns no rows and page 1 for no matches", () => {
-    expect(applyTableQuery(people, q({ q: "zzz", page: 4 }), opts)).toEqual({ rows: [], total: 0, page: 1 });
+    expect(applyTableQuery(people, q({ q: "zzz", page: 4 }), opts)).toEqual({
+      rows: [],
+      total: 0,
+      page: 1,
+    });
   });
 
   it("does not change the input array", () => {

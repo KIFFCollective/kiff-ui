@@ -55,7 +55,13 @@ function toParams(input: Input): URLSearchParams {
 
 /** Reads table state from a URL, query string or object. Always returns safe values. */
 export function parseTableQuery(input: Input, options: TableQueryOptions = {}): TableQuery {
-  const { sortable, defaultSort = null, defaultDir = "asc", sizes = DEFAULT_SIZES, maxQueryLength = 100 } = options;
+  const {
+    sortable,
+    defaultSort = null,
+    defaultDir = "asc",
+    sizes = DEFAULT_SIZES,
+    maxQueryLength = 100,
+  } = options;
   const defaultSize = options.defaultSize ?? sizes[0] ?? 10;
   const params = toParams(input);
 
@@ -98,7 +104,8 @@ export function buildTableHref(
   const params = new URLSearchParams();
   if (next.sort && next.sort !== defaultSort) params.set("sort", next.sort);
   // Direction only matters when something is sorted.
-  if (next.sort && (next.dir !== defaultDir || next.sort !== defaultSort)) params.set("dir", next.dir);
+  if (next.sort && (next.dir !== defaultDir || next.sort !== defaultSort))
+    params.set("dir", next.dir);
   if (next.q) params.set("q", next.q);
   if (next.page > 1) params.set("page", String(next.page));
   if (next.size !== defaultSize) params.set("size", String(next.size));
@@ -108,7 +115,10 @@ export function buildTableHref(
 }
 
 /** What a click on a column header should do: flip the direction of the sorted column, or start ascending. */
-export function nextSort(query: Pick<TableQuery, "sort" | "dir">, key: string): { sort: string; dir: SortDir } {
+export function nextSort(
+  query: Pick<TableQuery, "sort" | "dir">,
+  key: string,
+): { sort: string; dir: SortDir } {
   return { sort: key, dir: query.sort === key && query.dir === "asc" ? "desc" : "asc" };
 }
 
@@ -162,7 +172,13 @@ export function applyTableQuery<Row extends Record<string, unknown>>(
 ): ApplyResult<Row> {
   const needle = query.q.toLowerCase();
   let rows = needle
-    ? all.filter((row) => options.searchKeys.some((key) => String(row[key] ?? "").toLowerCase().includes(needle)))
+    ? all.filter((row) =>
+        options.searchKeys.some((key) =>
+          String(row[key] ?? "")
+            .toLowerCase()
+            .includes(needle),
+        ),
+      )
     : [...all];
 
   const { sort, dir } = query;

@@ -1,28 +1,37 @@
 {
   "name": "@kiffcollective/ui",
   "version": "0.0.0",
-  "license": "AGPL-3.0-or-later",
   "private": true,
   "description": "KIFF UI kit: plain CSS layers, Svelte 5 components built on Bits UI, layouts and a data table.",
+  "license": "AGPL-3.0-or-later",
+  "files": [
+    "src"
+  ],
   "type": "module",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "svelte": "./src/index.ts",
   "exports": {
-    ".": { "svelte": "./src/index.ts", "default": "./src/index.ts" },
+    ".": {
+      "svelte": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
     "./css": "./src/css/index.css",
-    "./table": { "svelte": "./src/table/index.ts", "default": "./src/table/index.ts" },
+    "./theme": "./src/theme.ts",
+    "./query": "./src/table/query.ts",
+    "./table": {
+      "svelte": "./src/table/index.ts",
+      "default": "./src/table/index.ts"
+    },
     "./package.json": "./package.json"
   },
-  "files": ["src"],
   "scripts": {
     "colors": "node scripts/generate-colors.mjs",
     "contrast": "node scripts/check-contrast.mjs",
     "check": "vp check && vp test run --reporter=dot",
     "test": "vp test run",
     "build": "echo \"@kiffcollective/ui ships source; the demo app builds it.\""
-  },
-  "peerDependencies": {
-    "svelte": "^5.0.0"
   },
   "dependencies": {
     "@lucide/svelte": "1.89.0",
@@ -31,5 +40,8 @@
   "devDependencies": {
     "svelte": "5.60.2",
     "vite-plus": "1.9.0"
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
   }
 }

@@ -61,10 +61,10 @@
         {@const other = billing === "monthly" ? "yearly" : "monthly"}
         <li>
           <section class={["kiff-card kiff-tier", tier.featured && "kiff-tier--featured"]} aria-labelledby="tier-{tier.name}">
-            <h3 id="tier-{tier.name}">
+            <h2 id="tier-{tier.name}">
               {tier.name}
               {#if tier.badge}<Badge variant="accent">{tier.badge}</Badge>{/if}
-            </h3>
+            </h2>
             <p class="kiff-text-muted" style="margin:0">{tier.description}</p>
             <p class="kiff-tier__price">
               <span class="kiff-tier__amount">{tier.price[billing]}</span>
@@ -90,6 +90,7 @@
   </Section>
 
   <Section title="Compare plans" id="compare">
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrollable region must be focusable) -->
     <div class="kiff-compare-wrap" role="region" aria-label="Plan comparison, scrolls sideways on small screens" tabindex="0">
       <table class="kiff-compare">
         <thead>

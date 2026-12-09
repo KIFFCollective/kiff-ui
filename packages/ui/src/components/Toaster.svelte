@@ -4,11 +4,11 @@
 </script>
 
 <!-- Render once, in the root layout. New toasts are announced politely. -->
-<div class="kiff-toaster" aria-live="polite" aria-label="Notifications">
+<section class="kiff-toaster" aria-live="polite" aria-label="Notifications">
   {#each toast.items as item (item.id)}
     {@render one(item)}
   {/each}
-</div>
+</section>
 
 {#snippet one(item: ToastItem)}
   <div

@@ -100,6 +100,7 @@
   {/if}
 
   <!-- tabindex makes the scroll area reachable by keyboard, so a narrow screen can still scroll it. -->
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div class="kiff-datatable__scroll" role="region" aria-labelledby="{uid}-caption" tabindex="0" style:--kiff-table-max-height={maxHeight}>
     <table aria-busy={loading ? "true" : undefined}>
       <caption id="{uid}-caption">{caption}</caption>
