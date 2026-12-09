@@ -34,7 +34,7 @@
   <a class="kiff-skip-link" href="#main">Skip to main content</a>
   <Navbar {brand} {brandHref} {links} {current} {actions} full>
     {#snippet leading()}
-      <button type="button" class="kiff-button kiff-button--ghost kiff-button--icon kiff-dashboard__toggle kiff-dashboard__toggle--drawer" aria-label="Open sidebar menu" onclick={() => (drawer = true)}>
+      <button type="button" class="kiff-button kiff-button--ghost kiff-button--icon kiff-dashboard__toggle kiff-dashboard__toggle--drawer" aria-label="Open sidebar menu" aria-haspopup="dialog" aria-expanded={drawer} onclick={() => (drawer = true)}>
         <Menu aria-hidden="true" size={20} />
       </button>
       <button type="button" class="kiff-button kiff-button--ghost kiff-button--icon kiff-dashboard__toggle kiff-dashboard__toggle--rail" aria-label={rail ? "Expand sidebar" : "Collapse sidebar to icons"} aria-pressed={rail} onclick={() => (rail = !rail)}>

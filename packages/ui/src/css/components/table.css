@@ -32,6 +32,7 @@
 
 /* The scrolling region is focusable so keyboard users can scroll it sideways. */
 .kiff-datatable__scroll {
+  container-type: inline-size;
   position: relative;
   overflow: auto;
   max-block-size: var(--kiff-table-max-height, none);
@@ -49,6 +50,12 @@
 .kiff-datatable caption {
   padding: var(--kiff-space-3) var(--kiff-space-4) 0;
   caption-side: top;
+  text-align: start;
+  /* The table is wider than a phone and scrolls sideways. Keep the caption in view and wrapped to the visible width. */
+  position: sticky;
+  inset-inline-start: 0;
+  inline-size: min(100%, 100cqw);
+  box-sizing: border-box;
 }
 .kiff-datatable thead th {
   background: var(--kiff-surface);
@@ -88,6 +95,11 @@
   color: inherit;
   font-weight: inherit;
   text-decoration: none;
+}
+@media (max-width: 40rem), (pointer: coarse) {
+  .kiff-sortlink {
+    min-block-size: var(--kiff-touch);
+  }
 }
 .kiff-sortlink:hover {
   color: var(--kiff-text);

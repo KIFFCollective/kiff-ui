@@ -314,7 +314,7 @@
   margin: 0;
 }
 .kiff-pagination a,
-.kiff-pagination span {
+.kiff-pagination li > span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -340,9 +340,20 @@
   color: var(--kiff-text-muted);
   opacity: 0.7;
 }
+/* On a narrow screen Previous and Next keep only their arrows, so the numbers stay on one row. */
+@media (max-width: 30rem) {
+  .kiff-pagination__text {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
 @media (pointer: coarse) {
   .kiff-pagination a,
-  .kiff-pagination span {
+  .kiff-pagination li > span {
     min-inline-size: var(--kiff-touch);
     min-block-size: var(--kiff-touch);
   }

@@ -19,9 +19,9 @@
     <ul>
       <li>
         {#if page > 1}
-          <a href={href(page - 1)} rel="prev"><ChevronLeft aria-hidden="true" size={16} />Previous</a>
+          <a href={href(page - 1)} rel="prev"><ChevronLeft aria-hidden="true" size={16} /><span class="kiff-pagination__text">Previous</span></a>
         {:else}
-          <span aria-disabled="true"><ChevronLeft aria-hidden="true" size={16} />Previous</span>
+          <span aria-disabled="true"><ChevronLeft aria-hidden="true" size={16} /><span class="kiff-pagination__text">Previous</span></span>
         {/if}
       </li>
       {#each items as item, i (i)}
@@ -35,9 +35,9 @@
       {/each}
       <li>
         {#if page < pages}
-          <a href={href(page + 1)} rel="next">Next<ChevronRight aria-hidden="true" size={16} /></a>
+          <a href={href(page + 1)} rel="next"><span class="kiff-pagination__text">Next</span><ChevronRight aria-hidden="true" size={16} /></a>
         {:else}
-          <span aria-disabled="true">Next<ChevronRight aria-hidden="true" size={16} /></span>
+          <span aria-disabled="true"><span class="kiff-pagination__text">Next</span><ChevronRight aria-hidden="true" size={16} /></span>
         {/if}
       </li>
     </ul>

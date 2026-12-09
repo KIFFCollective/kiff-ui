@@ -29,6 +29,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--kiff-space-2);
+  min-block-size: var(--kiff-touch);
   font-weight: var(--kiff-weight-bold);
   font-size: var(--kiff-text-md);
   color: var(--kiff-text);
@@ -136,6 +137,17 @@
 }
 .kiff-breadcrumb a:hover {
   color: var(--kiff-text);
+}
+/* A phone needs a 44px target, so the link grows its own box and the row stays aligned. */
+@media (max-width: 40rem), (pointer: coarse) {
+  .kiff-breadcrumb ol {
+    align-items: center;
+  }
+  .kiff-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--kiff-touch);
+  }
 }
 .kiff-breadcrumb [aria-current="page"] {
   color: var(--kiff-text);
