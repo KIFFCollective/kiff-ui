@@ -21,7 +21,7 @@
   {@render children()}
 
   {#snippet footer()}
-    <Footer tagline="A shared set of plain CSS, layouts and components for KIFF apps.">
+    <Footer tagline="This is a demo of the KIFF UI kit: plain CSS, layouts and components shared by KIFF apps. All data is made up.">
       {#snippet brand()}<span class="kiff-navbar__brand"><Brand /></span>{/snippet}
       {#snippet licence()}
         This demo is free software under the GNU AGPL, version 3 or later.

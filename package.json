@@ -9,6 +9,7 @@
     "build": "pnpm -r run build",
     "check": "pnpm -r run check",
     "test": "pnpm -r run test",
+    "deploy:demo": "pnpm --filter @kiffcollective/ui-demo run build && pnpm --filter @kiffcollective/ui-demo exec void deploy --platform cloudflare --skip-migrations",
     "colors": "pnpm --filter @kiffcollective/ui run colors",
     "contrast": "pnpm --filter @kiffcollective/ui run contrast"
   },

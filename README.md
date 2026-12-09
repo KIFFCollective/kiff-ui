@@ -2,6 +2,8 @@
 
 A shared UI kit for KIFF apps: plain CSS in layers, Svelte 5 components built on [Bits UI](https://bits-ui.com), a few page layouts, and a server-driven data table. It is an experiment in keeping KIFF apps looking and behaving the same.
 
+Live demo: https://ui.kiff.website (deployed with `pnpm run deploy:demo`).
+
 Status: phase 1 (CSS, layouts, data table, demo). Not published to npm yet.
 
 ## What is in this repo
@@ -25,6 +27,17 @@ pnpm contrast                                    # colour contrast report
 ```
 
 `vp dev` may fail on a known Void environment-key bug, so build and preview is the reliable way. The pages work with JavaScript turned off.
+
+## Deploy the demo
+
+The demo runs on Cloudflare Workers. It needs no database, secrets or sign-in.
+
+```sh
+pnpm --filter @kiffcollective/ui-demo exec void connect --platform cloudflare   # once, signs in
+pnpm run deploy:demo                                                              # builds and deploys the demo
+```
+
+You need your own Cloudflare account. If you have more than one, set `CLOUDFLARE_ACCOUNT_ID` to the one you want for that command. The Worker name is `kiff-ui-demo` in `apps/demo/void.config.ts`. It is served on the custom domain `ui.kiff.website`, set in `routes` in the same file, and the workers.dev address is turned off. Use your own domain, or set `workers_dev: true` and no routes. A new custom domain needs its DNS record to exist before Void's ready check passes, so attach it once with `wrangler triggers deploy` and a small config that holds the Worker name and the route. Void writes `apps/demo/void.lock.json`, which holds your account id, so it is git-ignored.
 
 ## Adopt the kit in an app
 
