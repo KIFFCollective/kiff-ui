@@ -1,0 +1,619 @@
+{
+  "axe": [
+    {
+      "label": "/ (light)",
+      "violations": [],
+      "passes": 40
+    },
+    {
+      "label": "/dashboard (light)",
+      "violations": [],
+      "passes": 51
+    },
+    {
+      "label": "/pricing (light)",
+      "violations": [],
+      "passes": 45
+    },
+    {
+      "label": "/components (light)",
+      "violations": [],
+      "passes": 47
+    },
+    {
+      "label": "/charts (light)",
+      "violations": [],
+      "passes": 42
+    },
+    {
+      "label": "/tokens (light)",
+      "violations": [],
+      "passes": 44
+    },
+    {
+      "label": "/ (light, 390px)",
+      "violations": [],
+      "passes": 40
+    },
+    {
+      "label": "/dashboard (light, 390px)",
+      "violations": [],
+      "passes": 52
+    },
+    {
+      "label": "/pricing (light, 390px)",
+      "violations": [],
+      "passes": 46
+    },
+    {
+      "label": "/components (light, 390px)",
+      "violations": [],
+      "passes": 47
+    },
+    {
+      "label": "/charts (light, 390px)",
+      "violations": [],
+      "passes": 42
+    },
+    {
+      "label": "/tokens (light, 390px)",
+      "violations": [],
+      "passes": 44
+    },
+    {
+      "label": "/ (dark)",
+      "violations": [],
+      "passes": 40
+    },
+    {
+      "label": "/dashboard (dark)",
+      "violations": [],
+      "passes": 51
+    },
+    {
+      "label": "/pricing (dark)",
+      "violations": [],
+      "passes": 45
+    },
+    {
+      "label": "/components (dark)",
+      "violations": [],
+      "passes": 47
+    },
+    {
+      "label": "/charts (dark)",
+      "violations": [],
+      "passes": 42
+    },
+    {
+      "label": "/tokens (dark)",
+      "violations": [],
+      "passes": 44
+    },
+    {
+      "label": "/ (dark, 390px)",
+      "violations": [],
+      "passes": 40
+    },
+    {
+      "label": "/dashboard (dark, 390px)",
+      "violations": [],
+      "passes": 52
+    },
+    {
+      "label": "/pricing (dark, 390px)",
+      "violations": [],
+      "passes": 46
+    },
+    {
+      "label": "/components (dark, 390px)",
+      "violations": [],
+      "passes": 47
+    },
+    {
+      "label": "/charts (dark, 390px)",
+      "violations": [],
+      "passes": 42
+    },
+    {
+      "label": "/tokens (dark, 390px)",
+      "violations": [],
+      "passes": 44
+    }
+  ],
+  "sizes": [
+    {
+      "page": "/",
+      "jsRaw": 188357,
+      "jsGzip": 67934,
+      "cssRaw": 52274,
+      "cssGzip": 9076,
+      "files": [
+        {
+          "file": "/assets/layout-nTAOPc5t.css",
+          "type": "stylesheet",
+          "raw": 52274,
+          "gzip": 9076
+        },
+        {
+          "file": "/assets/pages-client-qq8LFh1A.js",
+          "type": "script",
+          "raw": 52639,
+          "gzip": 18519
+        },
+        {
+          "file": "/assets/disclose-version-CibMvyd4.js",
+          "type": "script",
+          "raw": 60608,
+          "gzip": 23105
+        },
+        {
+          "file": "/assets/pages-CVtOP73J.js",
+          "type": "script",
+          "raw": 5595,
+          "gzip": 2508
+        },
+        {
+          "file": "/assets/x-SyiT_cLk.js",
+          "type": "script",
+          "raw": 3281,
+          "gzip": 1630
+        },
+        {
+          "file": "/assets/gauge-C9IO-0Lk.js",
+          "type": "script",
+          "raw": 1351,
+          "gzip": 557
+        },
+        {
+          "file": "/assets/Brand-BlGB3xIe.js",
+          "type": "script",
+          "raw": 58745,
+          "gzip": 18521
+        },
+        {
+          "file": "/assets/layout-eHem0QhD.js",
+          "type": "script",
+          "raw": 1582,
+          "gzip": 810
+        },
+        {
+          "file": "/assets/Badge-BNeLDHCm.js",
+          "type": "script",
+          "raw": 415,
+          "gzip": 306
+        },
+        {
+          "file": "/assets/SiteShell-BzihIewb.js",
+          "type": "script",
+          "raw": 3811,
+          "gzip": 1733
+        },
+        {
+          "file": "/assets/toast.svelte-uJUShgag.js",
+          "type": "script",
+          "raw": 330,
+          "gzip": 245
+        }
+      ]
+    },
+    {
+      "page": "/dashboard",
+      "jsRaw": 409772,
+      "jsGzip": 140438,
+      "cssRaw": 52274,
+      "cssGzip": 9076,
+      "files": [
+        {
+          "file": "/assets/pages-client-qq8LFh1A.js",
+          "type": "script",
+          "raw": 52639,
+          "gzip": 18519
+        },
+        {
+          "file": "/assets/disclose-version-CibMvyd4.js",
+          "type": "script",
+          "raw": 60608,
+          "gzip": 23105
+        },
+        {
+          "file": "/assets/layout-nTAOPc5t.css",
+          "type": "stylesheet",
+          "raw": 52274,
+          "gzip": 9076
+        },
+        {
+          "file": "/assets/x-SyiT_cLk.js",
+          "type": "script",
+          "raw": 3281,
+          "gzip": 1630
+        },
+        {
+          "file": "/assets/gauge-C9IO-0Lk.js",
+          "type": "script",
+          "raw": 1351,
+          "gzip": 557
+        },
+        {
+          "file": "/assets/Badge-BNeLDHCm.js",
+          "type": "script",
+          "raw": 415,
+          "gzip": 306
+        },
+        {
+          "file": "/assets/toast.svelte-uJUShgag.js",
+          "type": "script",
+          "raw": 330,
+          "gzip": 245
+        },
+        {
+          "file": "/assets/layout-eHem0QhD.js",
+          "type": "script",
+          "raw": 1582,
+          "gzip": 810
+        },
+        {
+          "file": "/assets/Brand-BlGB3xIe.js",
+          "type": "script",
+          "raw": 58745,
+          "gzip": 18521
+        },
+        {
+          "file": "/assets/dashboard-Di7Nq1LE.js",
+          "type": "script",
+          "raw": 25270,
+          "gzip": 8534
+        },
+        {
+          "file": "/assets/Card-C9CONmm2.js",
+          "type": "script",
+          "raw": 1238,
+          "gzip": 683
+        },
+        {
+          "file": "/assets/minus-B9qn1lnd.js",
+          "type": "script",
+          "raw": 3436,
+          "gzip": 1586
+        },
+        {
+          "file": "/assets/Skeleton-HxLe2KNc.js",
+          "type": "script",
+          "raw": 68963,
+          "gzip": 20765
+        },
+        {
+          "file": "/assets/BarChart-DaqBgxbj.js",
+          "type": "script",
+          "raw": 131914,
+          "gzip": 45177
+        }
+      ]
+    },
+    {
+      "page": "/pricing",
+      "jsRaw": 207225,
+      "jsGzip": 73879,
+      "cssRaw": 52274,
+      "cssGzip": 9076,
+      "files": [
+        {
+          "file": "/assets/pages-client-qq8LFh1A.js",
+          "type": "script",
+          "raw": 52639,
+          "gzip": 18519
+        },
+        {
+          "file": "/assets/disclose-version-CibMvyd4.js",
+          "type": "script",
+          "raw": 60608,
+          "gzip": 23105
+        },
+        {
+          "file": "/assets/layout-nTAOPc5t.css",
+          "type": "stylesheet",
+          "raw": 52274,
+          "gzip": 9076
+        },
+        {
+          "file": "/assets/x-SyiT_cLk.js",
+          "type": "script",
+          "raw": 3281,
+          "gzip": 1630
+        },
+        {
+          "file": "/assets/Badge-BNeLDHCm.js",
+          "type": "script",
+          "raw": 415,
+          "gzip": 306
+        },
+        {
+          "file": "/assets/SiteShell-BzihIewb.js",
+          "type": "script",
+          "raw": 3811,
+          "gzip": 1733
+        },
+        {
+          "file": "/assets/toast.svelte-uJUShgag.js",
+          "type": "script",
+          "raw": 330,
+          "gzip": 245
+        },
+        {
+          "file": "/assets/minus-B9qn1lnd.js",
+          "type": "script",
+          "raw": 3436,
+          "gzip": 1586
+        },
+        {
+          "file": "/assets/layout-eHem0QhD.js",
+          "type": "script",
+          "raw": 1582,
+          "gzip": 810
+        },
+        {
+          "file": "/assets/Brand-BlGB3xIe.js",
+          "type": "script",
+          "raw": 58745,
+          "gzip": 18521
+        },
+        {
+          "file": "/assets/pricing-B9wWT8Y4.js",
+          "type": "script",
+          "raw": 6829,
+          "gzip": 2915
+        },
+        {
+          "file": "/assets/check-ILBNeacr.js",
+          "type": "script",
+          "raw": 15549,
+          "gzip": 4509
+        }
+      ]
+    },
+    {
+      "page": "/components",
+      "jsRaw": 372387,
+      "jsGzip": 115486,
+      "cssRaw": 52563,
+      "cssGzip": 9225,
+      "files": [
+        {
+          "file": "/assets/pages-client-qq8LFh1A.js",
+          "type": "script",
+          "raw": 52639,
+          "gzip": 18519
+        },
+        {
+          "file": "/assets/disclose-version-CibMvyd4.js",
+          "type": "script",
+          "raw": 60608,
+          "gzip": 23105
+        },
+        {
+          "file": "/assets/layout-nTAOPc5t.css",
+          "type": "stylesheet",
+          "raw": 52274,
+          "gzip": 9076
+        },
+        {
+          "file": "/assets/components-CV-KWLNP.css",
+          "type": "stylesheet",
+          "raw": 289,
+          "gzip": 149
+        },
+        {
+          "file": "/assets/x-SyiT_cLk.js",
+          "type": "script",
+          "raw": 3281,
+          "gzip": 1630
+        },
+        {
+          "file": "/assets/minus-B9qn1lnd.js",
+          "type": "script",
+          "raw": 3436,
+          "gzip": 1586
+        },
+        {
+          "file": "/assets/Badge-BNeLDHCm.js",
+          "type": "script",
+          "raw": 415,
+          "gzip": 306
+        },
+        {
+          "file": "/assets/SiteShell-BzihIewb.js",
+          "type": "script",
+          "raw": 3811,
+          "gzip": 1733
+        },
+        {
+          "file": "/assets/Card-C9CONmm2.js",
+          "type": "script",
+          "raw": 1238,
+          "gzip": 683
+        },
+        {
+          "file": "/assets/toast.svelte-uJUShgag.js",
+          "type": "script",
+          "raw": 330,
+          "gzip": 245
+        },
+        {
+          "file": "/assets/layout-eHem0QhD.js",
+          "type": "script",
+          "raw": 1582,
+          "gzip": 810
+        },
+        {
+          "file": "/assets/check-ILBNeacr.js",
+          "type": "script",
+          "raw": 15549,
+          "gzip": 4509
+        },
+        {
+          "file": "/assets/Brand-BlGB3xIe.js",
+          "type": "script",
+          "raw": 58745,
+          "gzip": 18521
+        },
+        {
+          "file": "/assets/Skeleton-HxLe2KNc.js",
+          "type": "script",
+          "raw": 68963,
+          "gzip": 20765
+        },
+        {
+          "file": "/assets/components-CsSfsov9.js",
+          "type": "script",
+          "raw": 101790,
+          "gzip": 23074
+        }
+      ]
+    },
+    {
+      "page": "/charts",
+      "jsRaw": 336438,
+      "jsGzip": 119072,
+      "cssRaw": 52274,
+      "cssGzip": 9076,
+      "files": [
+        {
+          "file": "/assets/pages-client-qq8LFh1A.js",
+          "type": "script",
+          "raw": 52639,
+          "gzip": 18519
+        },
+        {
+          "file": "/assets/disclose-version-CibMvyd4.js",
+          "type": "script",
+          "raw": 60608,
+          "gzip": 23105
+        },
+        {
+          "file": "/assets/layout-nTAOPc5t.css",
+          "type": "stylesheet",
+          "raw": 52274,
+          "gzip": 9076
+        },
+        {
+          "file": "/assets/Card-C9CONmm2.js",
+          "type": "script",
+          "raw": 1238,
+          "gzip": 683
+        },
+        {
+          "file": "/assets/SiteShell-BzihIewb.js",
+          "type": "script",
+          "raw": 3811,
+          "gzip": 1733
+        },
+        {
+          "file": "/assets/toast.svelte-uJUShgag.js",
+          "type": "script",
+          "raw": 330,
+          "gzip": 245
+        },
+        {
+          "file": "/assets/x-SyiT_cLk.js",
+          "type": "script",
+          "raw": 3281,
+          "gzip": 1630
+        },
+        {
+          "file": "/assets/layout-eHem0QhD.js",
+          "type": "script",
+          "raw": 1582,
+          "gzip": 810
+        },
+        {
+          "file": "/assets/Brand-BlGB3xIe.js",
+          "type": "script",
+          "raw": 58745,
+          "gzip": 18521
+        },
+        {
+          "file": "/assets/BarChart-DaqBgxbj.js",
+          "type": "script",
+          "raw": 131914,
+          "gzip": 45177
+        },
+        {
+          "file": "/assets/charts-DG3ruKyi.js",
+          "type": "script",
+          "raw": 22290,
+          "gzip": 8649
+        }
+      ]
+    },
+    {
+      "page": "/tokens",
+      "jsRaw": 186007,
+      "jsGzip": 66381,
+      "cssRaw": 53328,
+      "cssGzip": 9500,
+      "files": [
+        {
+          "file": "/assets/pages-client-qq8LFh1A.js",
+          "type": "script",
+          "raw": 52639,
+          "gzip": 18519
+        },
+        {
+          "file": "/assets/disclose-version-CibMvyd4.js",
+          "type": "script",
+          "raw": 60608,
+          "gzip": 23105
+        },
+        {
+          "file": "/assets/layout-nTAOPc5t.css",
+          "type": "stylesheet",
+          "raw": 52274,
+          "gzip": 9076
+        },
+        {
+          "file": "/assets/tokens-DtFIpB_y.css",
+          "type": "stylesheet",
+          "raw": 1054,
+          "gzip": 424
+        },
+        {
+          "file": "/assets/x-SyiT_cLk.js",
+          "type": "script",
+          "raw": 3281,
+          "gzip": 1630
+        },
+        {
+          "file": "/assets/SiteShell-BzihIewb.js",
+          "type": "script",
+          "raw": 3811,
+          "gzip": 1733
+        },
+        {
+          "file": "/assets/layout-eHem0QhD.js",
+          "type": "script",
+          "raw": 1582,
+          "gzip": 810
+        },
+        {
+          "file": "/assets/toast.svelte-uJUShgag.js",
+          "type": "script",
+          "raw": 330,
+          "gzip": 245
+        },
+        {
+          "file": "/assets/Brand-BlGB3xIe.js",
+          "type": "script",
+          "raw": 58745,
+          "gzip": 18521
+        },
+        {
+          "file": "/assets/tokens-BFurWLWd.js",
+          "type": "script",
+          "raw": 5011,
+          "gzip": 1818
+        }
+      ]
+    }
+  ],
+  "horizontalOverflow": []
+}
