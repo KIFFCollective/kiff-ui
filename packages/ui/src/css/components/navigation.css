@@ -1,0 +1,219 @@
+/* Navbar, mobile menu, breadcrumb and footer. */
+
+/* ---- Navbar ----
+ * It is a container, so it reacts to its own width, not the window's. Before scripts
+ * run, and without them, the links stay visible and wrap onto a second row on narrow
+ * screens. Once the component mounts it sets data-js, and narrow screens get a menu button. */
+.kiff-navbar {
+  container: kiff-navbar / inline-size;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--kiff-z-navbar);
+  background: var(--kiff-surface);
+  border-block-end: var(--kiff-border-width) solid var(--kiff-border);
+}
+.kiff-navbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kiff-space-1) var(--kiff-space-5);
+  min-block-size: var(--kiff-navbar-height);
+  padding-inline: var(--kiff-gutter);
+  max-inline-size: var(--kiff-container);
+  margin-inline: auto;
+}
+.kiff-navbar--full .kiff-navbar__inner {
+  max-inline-size: none;
+}
+.kiff-navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kiff-space-2);
+  font-weight: var(--kiff-weight-bold);
+  font-size: var(--kiff-text-md);
+  color: var(--kiff-text);
+  text-decoration: none;
+}
+.kiff-navbar__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kiff-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kiff-navbar__links li + li {
+  margin: 0;
+}
+.kiff-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--kiff-space-2);
+  margin-inline-start: auto;
+}
+.kiff-navlink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kiff-space-2);
+  min-block-size: 2.5rem;
+  padding: var(--kiff-space-1) var(--kiff-space-3);
+  border-radius: var(--kiff-radius-md);
+  color: var(--kiff-text-muted);
+  font-weight: var(--kiff-weight-medium);
+  text-decoration: none;
+}
+.kiff-navlink:hover {
+  background: var(--kiff-surface-hover);
+  color: var(--kiff-text);
+}
+.kiff-navlink[aria-current="page"] {
+  color: var(--kiff-accent-11);
+  background: var(--kiff-accent-soft);
+}
+@media (pointer: coarse) {
+  .kiff-navlink {
+    min-block-size: var(--kiff-touch);
+  }
+}
+
+.kiff-navbar__menu-button {
+  display: none;
+}
+/* Narrow: with scripts, links move into the drawer and the menu button shows. */
+@container kiff-navbar (max-width: 47.99rem) {
+  .kiff-navbar[data-js] .kiff-navbar__links {
+    display: none;
+  }
+  .kiff-navbar[data-js] .kiff-navbar__menu-button {
+    display: inline-flex;
+  }
+  /* Without scripts the links drop to their own row, ahead of the actions. */
+  .kiff-navbar:not([data-js]) .kiff-navbar__links {
+    order: 3;
+    inline-size: 100%;
+    padding-block-end: var(--kiff-space-2);
+  }
+}
+
+/* Links inside the mobile drawer: one per row. */
+.kiff-drawer .kiff-navlink {
+  inline-size: 100%;
+  font-size: var(--kiff-text-md);
+}
+.kiff-drawer__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kiff-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kiff-drawer__links li + li {
+  margin: 0;
+}
+
+/* ---- Breadcrumb ---- */
+.kiff-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kiff-space-1) var(--kiff-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--kiff-text-sm);
+  color: var(--kiff-text-muted);
+}
+.kiff-breadcrumb li + li {
+  margin: 0;
+}
+.kiff-breadcrumb li + li::before {
+  content: "/";
+  margin-inline-end: var(--kiff-space-2);
+  color: var(--kiff-text-muted);
+}
+.kiff-breadcrumb a {
+  color: var(--kiff-text-muted);
+}
+.kiff-breadcrumb a:hover {
+  color: var(--kiff-text);
+}
+.kiff-breadcrumb [aria-current="page"] {
+  color: var(--kiff-text);
+  font-weight: var(--kiff-weight-medium);
+}
+
+/* ---- Footer ---- */
+.kiff-footer {
+  container: kiff-footer / inline-size;
+  margin-block-start: var(--kiff-space-section);
+  background: var(--kiff-surface);
+  border-block-start: var(--kiff-border-width) solid var(--kiff-border);
+  font-size: var(--kiff-text-sm);
+}
+.kiff-footer__inner {
+  max-inline-size: var(--kiff-container);
+  margin-inline: auto;
+  padding: var(--kiff-space-7) var(--kiff-gutter) var(--kiff-space-5);
+  display: grid;
+  gap: var(--kiff-space-6);
+}
+.kiff-footer__top {
+  display: grid;
+  gap: var(--kiff-space-6);
+}
+@container kiff-footer (min-width: 40rem) {
+  .kiff-footer__top {
+    grid-template-columns: minmax(12rem, 1.3fr) 3fr;
+  }
+}
+.kiff-footer__columns {
+  display: grid;
+  gap: var(--kiff-space-5);
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+}
+.kiff-footer h2 {
+  font-size: var(--kiff-text-sm);
+  color: var(--kiff-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-block-end: var(--kiff-space-3);
+}
+.kiff-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kiff-footer li + li {
+  margin-block-start: 0;
+}
+.kiff-footer li a {
+  display: inline-block;
+  padding-block: var(--kiff-space-1);
+  color: var(--kiff-text);
+}
+.kiff-footer__brand p {
+  color: var(--kiff-text-muted);
+  max-inline-size: 28ch;
+}
+.kiff-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--kiff-space-3) var(--kiff-space-5);
+  padding-block-start: var(--kiff-space-4);
+  border-block-start: var(--kiff-border-width) solid var(--kiff-border);
+  color: var(--kiff-text-muted);
+}
+.kiff-footer__bottom p {
+  margin: 0;
+}
+.kiff-footer__bottom a {
+  color: var(--kiff-text);
+}
+@media (pointer: coarse) {
+  .kiff-footer li a {
+    min-block-size: var(--kiff-touch);
+    display: inline-flex;
+    align-items: center;
+  }
+}

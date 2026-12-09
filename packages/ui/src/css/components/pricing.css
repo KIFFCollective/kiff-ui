@@ -1,0 +1,159 @@
+/* Pricing page: tiers, billing toggle, comparison table, note. */
+
+.kiff-pricing {
+  container: kiff-pricing / inline-size;
+}
+.kiff-pricing__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kiff-space-3);
+  margin-block-end: var(--kiff-space-6);
+}
+/* The billing toggle needs scripts, so it only shows once the component has mounted. */
+.kiff-segmented {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--kiff-neutral-3);
+  border-radius: var(--kiff-radius-full);
+}
+.kiff-segmented button {
+  min-block-size: 2.25rem;
+  padding: 0 var(--kiff-space-4);
+  background: none;
+  border: 0;
+  border-radius: var(--kiff-radius-full);
+  color: var(--kiff-text-muted);
+  font-weight: var(--kiff-weight-medium);
+  cursor: pointer;
+}
+.kiff-segmented button[aria-pressed="true"] {
+  background: var(--kiff-surface);
+  color: var(--kiff-text);
+  box-shadow: var(--kiff-shadow-sm);
+}
+@media (pointer: coarse) {
+  .kiff-segmented button {
+    min-block-size: var(--kiff-touch);
+  }
+}
+
+.kiff-tiers {
+  display: grid;
+  gap: var(--kiff-space-5);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kiff-tiers li + li {
+  margin: 0;
+}
+@container kiff-pricing (min-width: 48rem) {
+  .kiff-tiers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.kiff-tier {
+  block-size: 100%;
+  gap: var(--kiff-space-4);
+}
+.kiff-tier--featured {
+  border: 2px solid var(--kiff-accent);
+  box-shadow: var(--kiff-shadow-md);
+}
+.kiff-tier h3 {
+  font-size: var(--kiff-text-lg);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--kiff-space-2);
+  flex-wrap: wrap;
+}
+.kiff-tier__price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--kiff-space-1);
+  margin: 0;
+}
+.kiff-tier__amount {
+  font-size: var(--kiff-text-3xl);
+  font-weight: var(--kiff-weight-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.kiff-tier__period {
+  color: var(--kiff-text-muted);
+}
+.kiff-tier__alt {
+  margin: 0;
+  color: var(--kiff-text-muted);
+  font-size: var(--kiff-text-sm);
+}
+.kiff-tier__features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kiff-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kiff-tier__features li {
+  display: flex;
+  gap: var(--kiff-space-2);
+  margin: 0;
+}
+.kiff-tier__features svg,
+.kiff-compare svg {
+  flex: none;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  color: var(--kiff-success-11);
+  margin-block-start: 0.2rem;
+}
+.kiff-tier .kiff-button {
+  margin-block-start: auto;
+}
+
+.kiff-pricing__note {
+  margin-block-start: var(--kiff-space-6);
+}
+
+/* Feature comparison: a real table, scrollable on narrow screens. */
+.kiff-compare-wrap {
+  overflow-x: auto;
+  border: var(--kiff-border-width) solid var(--kiff-border);
+  border-radius: var(--kiff-radius-lg);
+  background: var(--kiff-surface);
+}
+.kiff-compare {
+  min-inline-size: 36rem;
+  margin: 0;
+}
+.kiff-compare th,
+.kiff-compare td {
+  padding: var(--kiff-space-3) var(--kiff-space-4);
+}
+.kiff-compare thead th {
+  color: var(--kiff-text);
+  white-space: nowrap;
+}
+.kiff-compare tbody th {
+  color: var(--kiff-text);
+  font-weight: var(--kiff-weight-normal);
+}
+.kiff-compare td {
+  text-align: center;
+}
+.kiff-compare svg {
+  margin: 0 auto;
+}
+.kiff-compare .kiff-compare__no {
+  color: var(--kiff-text-muted);
+}
+.kiff-compare tr:last-child > * {
+  border-block-end: 0;
+}
