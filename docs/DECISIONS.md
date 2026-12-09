@@ -28,3 +28,9 @@ The demo started from `pancakes new fullstack-cloudflare`. We removed what a UI 
 
 ## Playwright and axe-core are not dependencies
 Operator asked to ask before adding dependencies. `scripts/audit.mjs` and `scripts/interact.mjs` take `AUDIT_MODULES`, a node_modules folder installed outside the repo.
+
+## Charts: TanStack Charts over LayerChart
+Both were trialled with the same wrapper props. TanStack Charts added about 46 kB gzip of client JS to `/dashboard` (LayerChart about 150 kB), draws the complete accessible SVG on the server at full size, and gives keyboard focus on the chart with tooltip text in a status region. It paints with `currentColor` and `--ts-chart-1..6`, so the kit points those at `--kiff-chart-*` and dark mode needs no JS. The wrapper props (`data`, `x`, `y`, `series`, `label`) are library-neutral, so the library can be swapped. Cost: the library draws its own legend, text size and grid colour, which we can only tune through its options.
+
+## Tokens also live on [data-theme] scopes
+`light-dark()` is resolved where a variable is defined, so tokens set only on `:root` did not flip inside a nested `data-theme` element. Tokens are now declared on `:root, [data-theme]`, so side-by-side light and dark panels work. `scripts/theme-scope.mjs` checks it with Playwright.

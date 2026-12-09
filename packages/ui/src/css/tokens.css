@@ -1,5 +1,5 @@
 /*
- * Design tokens, as CSS custom properties on :root.
+ * Design tokens, as CSS custom properties on :root and on [data-theme] scopes.
  *
  * Colour scales live in tokens-colors.css (generated). This file holds the
  * meaning-based colour names, plus spacing, type, radii, shadows, motion and layers.
@@ -19,7 +19,10 @@
   color-scheme: dark;
 }
 
-:root {
+/* Also on [data-theme] scopes: light-dark() is resolved where the variable is defined, so a nested
+ * data-theme needs its own copy of the tokens to flip. */
+:root,
+[data-theme] {
   /* ---- Colour, by meaning. Components use these, not the raw scale steps. ---- */
   --kiff-bg: light-dark(var(--kiff-neutral-2), var(--kiff-neutral-1)); /* page */
   --kiff-surface: light-dark(var(--kiff-neutral-1), var(--kiff-neutral-2)); /* cards, inputs */

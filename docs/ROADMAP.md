@@ -3,11 +3,9 @@
 ## Phase 1 (done): foundations
 CSS layers and tokens, layouts, form blocks, data table, demo site, contrast and axe checks.
 
-## Phase 2: charts
-- Choose a chart approach. Likely candidates: hand-written SVG for simple charts, or one small library. Decide with Operator before adding a dependency.
-- Charts read `--kiff-chart-*` tokens, so they follow the theme.
-- Fill the two placeholder cards on `/dashboard`. Add a table view or text summary beside every chart for accessibility.
-- Pattern or marker differences so colour is never the only signal.
+## Phase 2 (done): charts
+TanStack Charts, wrapped in `@kiffcollective/ui/charts`: LineChart, AreaChart, BarChart, DonutChart, Sparkline. Server-drawn SVG, kit colour tokens, a data table under each chart, line dashes per series, `/charts` demo and real charts on `/dashboard`. See `docs/CHARTS-TANSTACK.md`.
+- Still open: marker shapes per series, a donut centre label, a sequential-colour chart (heatmap) using `--kiff-chart-seq-*`.
 
 ## Phase 3: adoption
 - Postarella: replace its plain page styles with `@kiffcollective/ui/css`, then Navbar, Field and Button. Keep its existing tests green.

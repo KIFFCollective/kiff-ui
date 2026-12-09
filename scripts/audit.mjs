@@ -22,7 +22,7 @@ const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
 const base = process.argv[2] ?? "http://localhost:4173";
 const out = path.resolve(process.argv[3] ?? "audit-out");
-const pages = ["/", "/dashboard", "/pricing", "/components", "/tokens"];
+const pages = ["/", "/dashboard", "/pricing", "/components", "/charts", "/tokens"];
 const name = (p) => (p === "/" ? "home" : p.slice(1));
 const viewports = { desktop: { width: 1280, height: 800 }, mobile: { width: 390, height: 844 } };
 mkdirSync(out + "/screenshots", { recursive: true });
@@ -86,7 +86,7 @@ for (const scheme of ["light", "dark"]) {
 for (const scheme of ["light", "dark"]) {
   for (const [vpName, viewport] of Object.entries(viewports)) {
     const context = await browser.newContext({ viewport, colorScheme: scheme, javaScriptEnabled: false });
-    for (const p of ["/dashboard", "/pricing"]) {
+    for (const p of ["/dashboard", "/charts", "/pricing"]) {
       const page = await context.newPage();
       await page.goto(base + p, { waitUntil: "load" });
       await page.screenshot({ path: `${out}/screenshots/${name(p)}-nojs-${scheme}-${vpName}.png`, fullPage: true });

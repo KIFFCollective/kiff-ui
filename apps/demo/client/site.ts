@@ -5,5 +5,6 @@ export const SITE_LINKS: NavLink[] = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/pricing", label: "Pricing" },
   { href: "/components", label: "Components" },
+  { href: "/charts", label: "Charts" },
   { href: "/tokens", label: "Tokens" },
 ];

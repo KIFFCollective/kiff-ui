@@ -11,11 +11,12 @@
   import Rocket from "@lucide/svelte/icons/rocket";
   import { Badge, Button, Card, DashboardLayout, DropdownMenu, PageHeader, StatCard, ThemeToggle } from "@kiffcollective/ui";
   import { DataTable, type Column } from "@kiffcollective/ui/table";
+  import { BarChart, LineChart } from "@kiffcollective/ui/charts";
   import Brand from "../client/Brand.svelte";
   import type { Props } from "./dashboard.server.ts";
   import type { Project } from "../server/sample-data.ts";
 
-  let { rows, total, table }: Props = $props();
+  let { rows, total, table, requestSeries, statuses }: Props = $props();
 
   const groups = [
     {
@@ -86,11 +87,11 @@
   </div>
 
   <div class="kiff-grid" style="--kiff-grid-min:min(100%,24rem)">
-    <Card title="Requests over time" description="Chart coming in phase 2" level={2} placeholder>
-      <div class="kiff-card__empty">Line chart goes here</div>
+    <Card title="Requests over time" description="Thousands per day, last 30 days" level={2}>
+      <LineChart data={requestSeries} x="day" y={["total", "cached"]} label="Requests per day over 30 days, total and cached" yLabel="Requests (thousands)" formatY={(v) => `${v}k`} />
     </Card>
-    <Card title="Projects by status" description="Chart coming in phase 2" level={2} placeholder>
-      <div class="kiff-card__empty">Bar chart goes here</div>
+    <Card title="Projects by status" description="All 200 projects" level={2}>
+      <BarChart data={statuses} x="status" y="projects" label="Number of projects by status" yLabel="Projects" />
     </Card>
   </div>
 
