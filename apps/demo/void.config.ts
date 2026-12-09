@@ -5,9 +5,9 @@ export default defineConfig({
   worker: { compatibility_date: "2026-11-24" },
   cloudflare: {
     name: "kiff-ui-demo",
-    workers_dev: true,
+    workers_dev: false,
     preview_urls: false,
-    routes: [],
+    routes: [{ pattern: "ui.kiff.website", custom_domain: true }],
   },
   head: {
     titleTemplate: "%s · KIFF UI",
