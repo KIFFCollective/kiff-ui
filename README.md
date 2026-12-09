@@ -4,7 +4,23 @@ A shared UI kit for KIFF apps: plain CSS in layers, Svelte 5 components built on
 
 Live demo: https://ui.kiff.website (deployed with `pnpm run deploy:demo`).
 
+[![The KIFF UI home page in light mode, with a headline, two buttons and three stat cards.](docs/readme/hero-light.png)](https://ui.kiff.website)
+
 Status: phase 1 (CSS, layouts, data table, demo). Not published to npm yet.
+
+## What it looks like
+
+The dashboard layout in dark mode. It has a sidebar, stat cards and charts.
+
+![The dashboard page in dark mode, with a sidebar, four stat cards and two charts.](docs/readme/dashboard-dark.png)
+
+The chart components in light mode. Each chart has a data table under it.
+
+![The charts page in light mode, with a line chart and a stacked area chart.](docs/readme/charts-light.png)
+
+The same pages on a phone. The dashboard sidebar becomes a menu.
+
+![Two phone screens side by side. On the left is the home page. On the right is the dashboard with its menu open.](docs/readme/phone.png)
 
 ## What is in this repo
 
