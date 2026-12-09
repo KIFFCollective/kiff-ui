@@ -24,3 +24,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.tsbuildinfo
+
+# Void deploy lock (holds a Cloudflare account id)
+void.lock.json

@@ -23,6 +23,14 @@ export default defineConfig({
           "KIFF UI: plain CSS layers, Svelte 5 components on Bits UI, page layouts and a server-driven data table. A demo of every piece.",
       },
       { name: "theme-color", content: "#6159e1" },
+      { name: "robots", content: "index,follow" },
+    ],
+    link: [
+      {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%236159e1'/%3E%3Cpath d='M9 7v14M9 14.5 18 7M12.5 12.2 18.5 21' stroke='white' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E",
+      },
     ],
     // Applies a saved theme before first paint, so there is no flash.
     script: [{ innerHTML: themeInitScript }],
