@@ -1,0 +1,83 @@
+/* Buttons and links that look like buttons: .kiff-button plus a variant and a size. */
+
+.kiff-button {
+  --_bg: var(--kiff-surface);
+  --_bg-hover: var(--kiff-surface-hover);
+  --_fg: var(--kiff-text);
+  --_border: var(--kiff-control-border);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kiff-space-2);
+  min-block-size: 2.5rem;
+  padding: var(--kiff-space-2) var(--kiff-space-4);
+  background: var(--_bg);
+  color: var(--_fg);
+  border: var(--kiff-border-width) solid var(--_border);
+  border-radius: var(--kiff-radius-md);
+  font-size: var(--kiff-text-base);
+  font-weight: var(--kiff-weight-medium);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--kiff-duration-fast) var(--kiff-ease),
+    border-color var(--kiff-duration-fast) var(--kiff-ease);
+}
+.kiff-button:hover {
+  background: var(--_bg-hover);
+  color: var(--_fg);
+}
+.kiff-button:active {
+  translate: 0 1px;
+}
+.kiff-button[aria-disabled="true"],
+.kiff-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.kiff-button--primary {
+  --_bg: var(--kiff-accent);
+  --_bg-hover: var(--kiff-accent-hover);
+  --_fg: var(--kiff-on-accent);
+  --_border: transparent;
+}
+.kiff-button--danger {
+  --_bg: var(--kiff-danger-9);
+  --_bg-hover: var(--kiff-danger-10);
+  --_fg: var(--kiff-danger-on-solid);
+  --_border: transparent;
+}
+.kiff-button--ghost {
+  --_bg: transparent;
+  --_border: transparent;
+}
+
+.kiff-button--sm {
+  min-block-size: 2rem;
+  padding: var(--kiff-space-1) var(--kiff-space-3);
+  font-size: var(--kiff-text-sm);
+}
+.kiff-button--lg {
+  min-block-size: 3rem;
+  padding: var(--kiff-space-3) var(--kiff-space-5);
+  font-size: var(--kiff-text-md);
+}
+/* Icon-only button: always square. Give it an aria-label. */
+.kiff-button--icon {
+  padding: 0;
+  inline-size: 2.5rem;
+}
+
+@media (pointer: coarse) {
+  .kiff-button {
+    min-block-size: var(--kiff-touch);
+  }
+  .kiff-button--icon {
+    inline-size: var(--kiff-touch);
+  }
+}

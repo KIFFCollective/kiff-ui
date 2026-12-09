@@ -1,0 +1,138 @@
+/* Data table: toolbar, scrolling region, sortable headers, states. */
+
+.kiff-datatable {
+  container: kiff-datatable / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kiff-space-3);
+}
+
+.kiff-datatable__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--kiff-space-3);
+}
+.kiff-datatable__search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--kiff-space-2);
+  flex: 1 1 18rem;
+}
+.kiff-datatable__search .kiff-field {
+  flex: 1 1 12rem;
+}
+.kiff-datatable__search .kiff-field--size {
+  flex: 0 0 auto;
+}
+.kiff-datatable__search select {
+  inline-size: auto;
+}
+
+/* The scrolling region is focusable so keyboard users can scroll it sideways. */
+.kiff-datatable__scroll {
+  position: relative;
+  overflow: auto;
+  max-block-size: var(--kiff-table-max-height, none);
+  background: var(--kiff-surface);
+  border: var(--kiff-border-width) solid var(--kiff-border);
+  border-radius: var(--kiff-radius-lg);
+}
+.kiff-datatable__scroll:focus-visible {
+  outline-offset: 2px;
+}
+.kiff-datatable table {
+  margin: 0;
+  min-inline-size: 36rem;
+}
+.kiff-datatable caption {
+  padding: var(--kiff-space-3) var(--kiff-space-4) 0;
+  caption-side: top;
+}
+.kiff-datatable thead th {
+  background: var(--kiff-surface);
+  border-block-end: 2px solid var(--kiff-border-strong);
+  white-space: nowrap;
+}
+.kiff-datatable[data-sticky] thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+.kiff-datatable tbody th {
+  color: var(--kiff-text);
+}
+.kiff-datatable tbody tr:last-child > * {
+  border-block-end: 0;
+}
+.kiff-datatable tbody tr:hover {
+  background: var(--kiff-neutral-2);
+}
+.kiff-datatable [data-align="end"] {
+  text-align: end;
+}
+.kiff-datatable [data-align="center"] {
+  text-align: center;
+}
+.kiff-datatable td[data-align="end"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sortable header: a real link. The arrow is drawn in CSS and hidden from screen readers. */
+.kiff-sortlink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kiff-space-1);
+  min-block-size: 2rem;
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+.kiff-sortlink:hover {
+  color: var(--kiff-text);
+  text-decoration: underline;
+}
+.kiff-sortlink__arrow {
+  flex: none;
+  opacity: 0.5;
+  line-height: 1;
+}
+.kiff-sortlink__arrow::before {
+  content: "↕";
+}
+th[aria-sort] .kiff-sortlink__arrow {
+  opacity: 1;
+  color: var(--kiff-accent-11);
+}
+th[aria-sort="ascending"] .kiff-sortlink__arrow::before {
+  content: "↑";
+}
+th[aria-sort="descending"] .kiff-sortlink__arrow::before {
+  content: "↓";
+}
+th[aria-sort] {
+  color: var(--kiff-text);
+}
+
+.kiff-datatable__empty {
+  padding: var(--kiff-space-7) var(--kiff-space-4);
+  text-align: center;
+  color: var(--kiff-text-muted);
+}
+.kiff-datatable__empty p {
+  margin-block: 0 var(--kiff-space-3);
+}
+
+.kiff-datatable__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kiff-space-3);
+}
+.kiff-datatable__summary {
+  margin: 0;
+  color: var(--kiff-text-muted);
+  font-size: var(--kiff-text-sm);
+}

@@ -1,0 +1,283 @@
+/*
+ * Base styles for plain HTML elements. An app that writes ordinary headings, links,
+ * forms and tables gets a consistent look with no classes. Kept small on purpose:
+ * anything with options or states belongs in components/.
+ */
+
+html {
+  font-family: var(--kiff-font-sans);
+  font-size: 100%;
+  line-height: var(--kiff-leading-normal);
+  scroll-padding-top: calc(var(--kiff-navbar-height) + var(--kiff-space-4));
+}
+
+body {
+  background: var(--kiff-bg);
+  color: var(--kiff-text);
+  font-size: var(--kiff-text-base);
+}
+
+/* ---- Text ---- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: var(--kiff-leading-tight);
+  font-weight: var(--kiff-weight-bold);
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--kiff-text-2xl);
+}
+h2 {
+  font-size: var(--kiff-text-xl);
+}
+h3 {
+  font-size: var(--kiff-text-lg);
+}
+h4 {
+  font-size: var(--kiff-text-md);
+}
+h5,
+h6 {
+  font-size: var(--kiff-text-base);
+}
+
+p,
+ul,
+ol,
+dl,
+pre,
+blockquote,
+table,
+figure,
+details {
+  margin-block: 0 var(--kiff-space-4);
+}
+ul,
+ol {
+  padding-inline-start: 1.5em;
+}
+li + li {
+  margin-block-start: var(--kiff-space-1);
+}
+p {
+  text-wrap: pretty;
+}
+
+small {
+  font-size: var(--kiff-text-sm);
+}
+strong,
+b {
+  font-weight: var(--kiff-weight-bold);
+}
+
+a {
+  color: var(--kiff-link);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  color: var(--kiff-link-hover);
+}
+
+hr {
+  border: 0;
+  border-block-start: var(--kiff-border-width) solid var(--kiff-border);
+  margin-block: var(--kiff-space-6);
+}
+
+blockquote {
+  padding: var(--kiff-space-2) var(--kiff-space-4);
+  border-inline-start: 0.25rem solid var(--kiff-accent-7);
+  color: var(--kiff-text-muted);
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--kiff-font-mono);
+  font-size: 0.9em;
+}
+code,
+kbd {
+  background: var(--kiff-neutral-3);
+  border-radius: var(--kiff-radius-sm);
+  padding: 0.1em 0.35em;
+}
+pre {
+  background: var(--kiff-neutral-3);
+  border-radius: var(--kiff-radius-md);
+  padding: var(--kiff-space-4);
+  overflow-x: auto;
+}
+pre code {
+  background: none;
+  padding: 0;
+}
+/* A scrollable region must be reachable by keyboard. */
+pre:focus-visible {
+  outline-offset: 0;
+}
+
+mark {
+  background: var(--kiff-warning-4);
+  color: var(--kiff-warning-12);
+}
+
+details {
+  border: var(--kiff-border-width) solid var(--kiff-border);
+  border-radius: var(--kiff-radius-md);
+  background: var(--kiff-surface);
+}
+summary {
+  cursor: pointer;
+  padding: var(--kiff-space-3) var(--kiff-space-4);
+  font-weight: var(--kiff-weight-medium);
+}
+details[open] > summary {
+  border-block-end: var(--kiff-border-width) solid var(--kiff-border);
+}
+details > :not(summary) {
+  margin-inline: var(--kiff-space-4);
+}
+details > :last-child {
+  margin-block-end: var(--kiff-space-4);
+}
+details > summary + * {
+  margin-block-start: var(--kiff-space-3);
+}
+
+/* ---- Tables ---- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+caption {
+  text-align: start;
+  font-weight: var(--kiff-weight-medium);
+  padding-block-end: var(--kiff-space-2);
+}
+th,
+td {
+  padding: var(--kiff-space-2) var(--kiff-space-3);
+  text-align: start;
+  border-block-end: var(--kiff-border-width) solid var(--kiff-border);
+}
+th {
+  font-weight: var(--kiff-weight-medium);
+  color: var(--kiff-text-muted);
+}
+
+/* ---- Forms: the same look whether or not a component wraps the control. ---- */
+
+label {
+  font-weight: var(--kiff-weight-medium);
+}
+
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
+select,
+textarea {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: var(--kiff-space-2) var(--kiff-space-3);
+  background: var(--kiff-surface);
+  color: var(--kiff-text);
+  border: var(--kiff-border-width) solid var(--kiff-control-border);
+  border-radius: var(--kiff-radius-md);
+  line-height: var(--kiff-leading-snug);
+}
+textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+::placeholder {
+  color: var(--kiff-text-muted);
+  opacity: 1;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--kiff-accent);
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+legend {
+  font-weight: var(--kiff-weight-medium);
+  padding: 0;
+}
+
+/* A bare <button> looks like our secondary button, so unstyled pages still work. */
+button,
+input[type="button"],
+input[type="submit"] {
+  cursor: pointer;
+}
+button:not([class]) {
+  padding: var(--kiff-space-2) var(--kiff-space-4);
+  min-height: 2.5rem;
+  background: var(--kiff-surface);
+  border: var(--kiff-border-width) solid var(--kiff-control-border);
+  border-radius: var(--kiff-radius-md);
+  font-weight: var(--kiff-weight-medium);
+}
+button:not([class]):hover {
+  background: var(--kiff-surface-hover);
+}
+
+/* ---- Focus: one visible ring for everything focusable. ---- */
+
+:focus-visible {
+  outline: var(--kiff-focus-width) solid var(--kiff-focus-color);
+  outline-offset: var(--kiff-focus-offset);
+}
+/* Text fields show the ring inside their own border, so it is never clipped. */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-offset: 0;
+  border-color: var(--kiff-focus-color);
+}
+
+::selection {
+  background: var(--kiff-accent-5);
+  color: var(--kiff-accent-12);
+}
+
+/* Bigger touch targets on touchscreens. */
+@media (pointer: coarse) {
+  button:not([class]),
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
+  select {
+    min-height: var(--kiff-touch);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

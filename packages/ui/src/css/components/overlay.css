@@ -1,0 +1,179 @@
+/* Things that float above the page: dialog, drawer, tooltip, dropdown menu, toast. */
+
+/* ---- Dialog and drawer (Bits UI Dialog) ---- */
+[data-dialog-overlay] {
+  position: fixed;
+  inset: 0;
+  z-index: var(--kiff-z-overlay);
+  background: var(--kiff-overlay);
+}
+[data-dialog-overlay][data-state="open"] {
+  animation: kiff-fade-in var(--kiff-duration) var(--kiff-ease);
+}
+[data-dialog-content] {
+  position: fixed;
+  z-index: var(--kiff-z-dialog);
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  inline-size: min(32rem, calc(100vw - 2rem));
+  max-block-size: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: var(--kiff-space-5);
+  background: var(--kiff-surface-raised);
+  color: var(--kiff-text);
+  border: var(--kiff-border-width) solid var(--kiff-border);
+  border-radius: var(--kiff-radius-lg);
+  box-shadow: var(--kiff-shadow-lg);
+}
+[data-dialog-content][data-state="open"] {
+  animation: kiff-pop-in var(--kiff-duration) var(--kiff-ease);
+}
+[data-dialog-title] {
+  margin: 0 0 var(--kiff-space-2);
+  font-size: var(--kiff-text-lg);
+}
+[data-dialog-description] {
+  margin: 0 0 var(--kiff-space-4);
+  color: var(--kiff-text-muted);
+}
+.kiff-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--kiff-space-2);
+  margin-block-start: var(--kiff-space-5);
+}
+.kiff-dialog__close {
+  position: absolute;
+  inset-block-start: var(--kiff-space-3);
+  inset-inline-end: var(--kiff-space-3);
+}
+
+/* Drawer: a dialog that slides in from the side. Used for the mobile menu. */
+[data-dialog-content].kiff-drawer {
+  inset-block: 0;
+  inset-inline-start: 0;
+  translate: none;
+  inline-size: min(20rem, 88vw);
+  max-block-size: none;
+  block-size: 100dvh;
+  padding: 0;
+  border-radius: 0;
+  border-inline-start: 0;
+  border-block: 0;
+  display: flex;
+  flex-direction: column;
+}
+[data-dialog-content].kiff-drawer[data-state="open"] {
+  animation: kiff-slide-in var(--kiff-duration-slow) var(--kiff-ease);
+}
+.kiff-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kiff-space-3);
+  padding: var(--kiff-space-3) var(--kiff-space-4);
+  border-block-end: var(--kiff-border-width) solid var(--kiff-border);
+}
+.kiff-drawer__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--kiff-space-3);
+}
+
+@keyframes kiff-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes kiff-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+@keyframes kiff-slide-in {
+  from {
+    translate: -100% 0;
+  }
+}
+
+/* ---- Tooltip ---- */
+[data-tooltip-content] {
+  z-index: var(--kiff-z-popover);
+  max-inline-size: 18rem;
+  padding: var(--kiff-space-1) var(--kiff-space-3);
+  background: var(--kiff-neutral-12);
+  color: var(--kiff-neutral-1);
+  border-radius: var(--kiff-radius-sm);
+  font-size: var(--kiff-text-sm);
+  box-shadow: var(--kiff-shadow-md);
+}
+
+/* ---- Dropdown menu ---- */
+[data-dropdown-menu-content] {
+  z-index: var(--kiff-z-popover);
+  min-inline-size: 12rem;
+  padding: var(--kiff-space-1);
+  background: var(--kiff-surface-raised);
+  border: var(--kiff-border-width) solid var(--kiff-border-strong);
+  border-radius: var(--kiff-radius-md);
+  box-shadow: var(--kiff-shadow-lg);
+}
+[data-dropdown-menu-item][data-danger] {
+  color: var(--kiff-danger-11);
+}
+[data-dropdown-menu-separator] {
+  block-size: 1px;
+  margin: var(--kiff-space-1) 0;
+  background: var(--kiff-border);
+}
+
+/* ---- Toast ---- */
+.kiff-toaster {
+  position: fixed;
+  z-index: var(--kiff-z-toast);
+  inset-block-end: var(--kiff-space-4);
+  inset-inline-end: var(--kiff-space-4);
+  inline-size: min(24rem, calc(100vw - 2rem));
+  display: flex;
+  flex-direction: column;
+  gap: var(--kiff-space-2);
+  pointer-events: none;
+}
+.kiff-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kiff-space-3);
+  padding: var(--kiff-space-3) var(--kiff-space-4);
+  background: var(--kiff-surface-raised);
+  border: var(--kiff-border-width) solid var(--kiff-border-strong);
+  border-inline-start: 4px solid var(--_accent, var(--kiff-neutral-9));
+  border-radius: var(--kiff-radius-md);
+  box-shadow: var(--kiff-shadow-lg);
+  animation: kiff-pop-in var(--kiff-duration) var(--kiff-ease);
+}
+.kiff-toast--success {
+  --_accent: var(--kiff-success-9);
+}
+.kiff-toast--danger {
+  --_accent: var(--kiff-danger-9);
+}
+.kiff-toast--warning {
+  --_accent: var(--kiff-warning-9);
+}
+.kiff-toast--info {
+  --_accent: var(--kiff-info-9);
+}
+.kiff-toast__text {
+  flex: 1;
+}
+.kiff-toast__title {
+  font-weight: var(--kiff-weight-bold);
+}
+.kiff-toast__description {
+  color: var(--kiff-text-muted);
+  font-size: var(--kiff-text-sm);
+}

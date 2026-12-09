@@ -1,0 +1,228 @@
+/*
+ * Form building blocks.
+ * Plain inputs are styled in base.css. This file adds the wrapper (.kiff-field) and
+ * the Bits UI parts, which are styled through the data attributes Bits puts on them.
+ */
+
+/* ---- Field: label, control, hint, error ---- */
+.kiff-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kiff-space-1);
+}
+.kiff-label {
+  font-weight: var(--kiff-weight-medium);
+  font-size: var(--kiff-text-sm);
+}
+.kiff-label__required {
+  color: var(--kiff-danger-11);
+}
+.kiff-hint {
+  margin: 0;
+  font-size: var(--kiff-text-sm);
+  color: var(--kiff-text-muted);
+}
+.kiff-error {
+  margin: 0;
+  font-size: var(--kiff-text-sm);
+  color: var(--kiff-danger-11);
+  font-weight: var(--kiff-weight-medium);
+}
+.kiff-field[data-invalid]
+  :is(input, textarea, select, [data-select-trigger], [data-combobox-input]) {
+  border-color: var(--kiff-danger-9);
+  border-width: 2px;
+}
+
+/* ---- Checkbox, radio, switch: a control and its label side by side ---- */
+.kiff-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kiff-space-2);
+  min-block-size: 1.75rem;
+  font-weight: var(--kiff-weight-normal);
+  cursor: pointer;
+}
+.kiff-check:has([aria-disabled="true"], :disabled) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.kiff-choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kiff-space-2);
+}
+
+[data-checkbox-root],
+[data-radio-group-item] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  padding: 0;
+  background: var(--kiff-surface);
+  color: var(--kiff-on-accent);
+  border: 2px solid var(--kiff-control-border);
+  cursor: pointer;
+}
+[data-checkbox-root] {
+  border-radius: var(--kiff-radius-sm);
+}
+[data-radio-group-item] {
+  border-radius: var(--kiff-radius-full);
+}
+[data-checkbox-root][data-state="checked"],
+[data-checkbox-root][data-state="indeterminate"],
+[data-radio-group-item][data-state="checked"] {
+  background: var(--kiff-accent);
+  border-color: var(--kiff-accent);
+}
+[data-radio-group-item][data-state="checked"]::after {
+  content: "";
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border-radius: var(--kiff-radius-full);
+  background: var(--kiff-on-accent);
+}
+[data-checkbox-root] svg {
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+}
+[data-checkbox-root][data-disabled],
+[data-radio-group-item][data-disabled],
+[data-switch-root][data-disabled] {
+  cursor: not-allowed;
+}
+
+[data-switch-root] {
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 1.5rem;
+  padding: 2px;
+  background: var(--kiff-neutral-9);
+  border: 0;
+  border-radius: var(--kiff-radius-full);
+  cursor: pointer;
+  transition: background-color var(--kiff-duration) var(--kiff-ease);
+}
+[data-switch-root][data-state="checked"] {
+  background: var(--kiff-accent);
+}
+[data-switch-thumb] {
+  display: block;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  background: var(--kiff-neutral-1);
+  border-radius: var(--kiff-radius-full);
+  transition: translate var(--kiff-duration) var(--kiff-ease);
+}
+[data-switch-root][data-state="checked"] [data-switch-thumb] {
+  translate: 1rem 0;
+  background: var(--kiff-on-accent);
+}
+
+@media (pointer: coarse) {
+  .kiff-check {
+    min-block-size: var(--kiff-touch);
+  }
+}
+
+/* ---- Select and combobox ---- */
+[data-select-trigger],
+.kiff-combobox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kiff-space-2);
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding: var(--kiff-space-2) var(--kiff-space-3);
+  background: var(--kiff-surface);
+  color: var(--kiff-text);
+  border: var(--kiff-border-width) solid var(--kiff-control-border);
+  border-radius: var(--kiff-radius-md);
+  text-align: start;
+  cursor: pointer;
+}
+[data-select-trigger][data-placeholder] > span:first-child {
+  color: var(--kiff-text-muted);
+}
+.kiff-combobox {
+  padding: 0;
+  cursor: text;
+}
+.kiff-combobox:focus-within {
+  outline: var(--kiff-focus-width) solid var(--kiff-focus-color);
+  border-color: var(--kiff-focus-color);
+}
+[data-combobox-input] {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0 !important;
+  background: transparent !important;
+  outline: none !important;
+  padding: var(--kiff-space-2) var(--kiff-space-3);
+}
+[data-combobox-trigger] {
+  display: grid;
+  place-items: center;
+  padding: 0 var(--kiff-space-3);
+  background: none;
+  border: 0;
+  color: var(--kiff-text-muted);
+  cursor: pointer;
+}
+@media (pointer: coarse) {
+  [data-select-trigger],
+  .kiff-combobox {
+    min-block-size: var(--kiff-touch);
+  }
+}
+
+[data-select-content],
+[data-combobox-content] {
+  z-index: var(--kiff-z-popover);
+  min-inline-size: var(--bits-select-anchor-width, var(--bits-combobox-anchor-width, 10rem));
+  max-block-size: min(20rem, var(--bits-select-content-available-height, 20rem));
+  overflow-y: auto;
+  padding: var(--kiff-space-1);
+  background: var(--kiff-surface-raised);
+  border: var(--kiff-border-width) solid var(--kiff-border-strong);
+  border-radius: var(--kiff-radius-md);
+  box-shadow: var(--kiff-shadow-lg);
+}
+[data-select-item],
+[data-combobox-item],
+[data-dropdown-menu-item] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kiff-space-3);
+  min-block-size: 2.25rem;
+  padding: var(--kiff-space-1) var(--kiff-space-3);
+  border-radius: var(--kiff-radius-sm);
+  cursor: pointer;
+  user-select: none;
+  color: var(--kiff-text);
+  text-decoration: none;
+}
+[data-select-item][data-highlighted],
+[data-combobox-item][data-highlighted],
+[data-dropdown-menu-item][data-highlighted] {
+  background: var(--kiff-accent-soft);
+  outline: none;
+}
+[data-select-item][data-disabled],
+[data-combobox-item][data-disabled],
+[data-dropdown-menu-item][data-disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+@media (pointer: coarse) {
+  [data-select-item],
+  [data-combobox-item],
+  [data-dropdown-menu-item] {
+    min-block-size: var(--kiff-touch);
+  }
+}

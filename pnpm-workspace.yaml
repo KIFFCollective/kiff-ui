@@ -1,0 +1,20 @@
+# pnpm settings for the KIFF UI kit (same shape as KIFF's Full Stack Cloudflare apps).
+packages:
+  - packages/*
+  - apps/*
+
+overrides:
+  # Vite+ replaces Vite with its own core build.
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  # drizzle-kit (through Void) pulls an old esbuild.
+  "@esbuild-kit/core-utils>esbuild": 0.28.2
+
+# pnpm 12 runs dependency install scripts only when listed here.
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+  better-sqlite3: false
+
+minimumReleaseAgeExclude:
+  - "@lucide/svelte@1.89.0"
