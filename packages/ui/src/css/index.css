@@ -1,0 +1,26 @@
+/*
+ * KIFF UI: the one stylesheet an app imports.
+ *
+ *   import "@kiffcollective/ui/css";
+ *
+ * The layer order is declared here, once. Later layers win over earlier ones no
+ * matter how specific the selectors are, so an app can override anything by
+ * putting its own rules in the `utilities` layer or in no layer at all.
+ */
+@layer reset, tokens, base, components, utilities;
+
+@import "./reset.css" layer(reset);
+@import "./tokens-colors.css" layer(tokens);
+@import "./tokens.css" layer(tokens);
+@import "./base.css" layer(base);
+
+@import "./components/button.css" layer(components);
+@import "./components/form.css" layer(components);
+@import "./components/surface.css" layer(components);
+@import "./components/overlay.css" layer(components);
+@import "./components/navigation.css" layer(components);
+@import "./components/layout.css" layer(components);
+@import "./components/pricing.css" layer(components);
+@import "./components/table.css" layer(components);
+
+@import "./utilities.css" layer(utilities);

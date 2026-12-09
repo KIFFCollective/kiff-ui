@@ -1,0 +1,147 @@
+/*
+ * Design tokens, as CSS custom properties on :root.
+ *
+ * Colour scales live in tokens-colors.css (generated). This file holds the
+ * meaning-based colour names, plus spacing, type, radii, shadows, motion and layers.
+ *
+ * Themes: the page follows the visitor's system setting. Put data-theme="light" or
+ * data-theme="dark" on <html> to force one. `color-scheme` is what makes
+ * light-dark() pick the right value, and also themes native controls and scrollbars.
+ */
+
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root {
+  /* ---- Colour, by meaning. Components use these, not the raw scale steps. ---- */
+  --kiff-bg: light-dark(var(--kiff-neutral-2), var(--kiff-neutral-1)); /* page */
+  --kiff-surface: light-dark(var(--kiff-neutral-1), var(--kiff-neutral-2)); /* cards, inputs */
+  --kiff-surface-raised: light-dark(var(--kiff-neutral-1), var(--kiff-neutral-3)); /* menus, dialogs */
+  --kiff-surface-hover: var(--kiff-neutral-3);
+  --kiff-surface-active: var(--kiff-neutral-4);
+
+  --kiff-text: var(--kiff-neutral-12);
+  --kiff-text-muted: var(--kiff-neutral-11);
+  --kiff-link: var(--kiff-accent-11);
+  --kiff-link-hover: var(--kiff-accent-12);
+
+  --kiff-border: var(--kiff-neutral-6); /* decorative lines: cards, dividers */
+  --kiff-border-strong: var(--kiff-neutral-8);
+  --kiff-control-border: var(--kiff-neutral-9); /* form controls: needs 3:1 */
+
+  --kiff-accent: var(--kiff-accent-9);
+  --kiff-accent-hover: var(--kiff-accent-10);
+  --kiff-on-accent: var(--kiff-accent-on-solid);
+  --kiff-accent-soft: var(--kiff-accent-3);
+  --kiff-accent-soft-hover: var(--kiff-accent-4);
+
+  --kiff-danger: var(--kiff-danger-9);
+  --kiff-overlay: color-mix(in oklab, var(--kiff-neutral-12) 45%, transparent);
+
+  /* ---- Spacing: a 4px-based scale. ---- */
+  --kiff-space-1: 0.25rem;
+  --kiff-space-2: 0.5rem;
+  --kiff-space-3: 0.75rem;
+  --kiff-space-4: 1rem;
+  --kiff-space-5: 1.5rem;
+  --kiff-space-6: 2rem;
+  --kiff-space-7: 3rem;
+  --kiff-space-8: 4rem;
+  --kiff-space-9: 6rem;
+  --kiff-space-10: 8rem;
+  /* Fluid section spacing: grows with the viewport. */
+  --kiff-space-section: clamp(3rem, 2rem + 4vw, 6rem);
+  --kiff-gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
+
+  /* ---- Type. Fonts are the system's own, so there is nothing to download. ---- */
+  --kiff-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --kiff-font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+
+  /* Fluid type scale (Utopia style): 360px to 1280px viewport, base 16px to 18px,
+     ratio 1.2 growing to 1.25. Each value is clamp(min, preferred, max). */
+  --kiff-text-xs: clamp(0.694rem, 0.684rem + 0.044vw, 0.72rem);
+  --kiff-text-sm: clamp(0.833rem, 0.807rem + 0.116vw, 0.9rem);
+  --kiff-text-base: clamp(1rem, 0.951rem + 0.217vw, 1.125rem);
+  --kiff-text-md: clamp(1.2rem, 1.119rem + 0.359vw, 1.406rem);
+  --kiff-text-lg: clamp(1.44rem, 1.316rem + 0.553vw, 1.758rem);
+  --kiff-text-xl: clamp(1.728rem, 1.544rem + 0.816vw, 2.197rem);
+  --kiff-text-2xl: clamp(2.074rem, 1.81rem + 1.17vw, 2.747rem);
+  --kiff-text-3xl: clamp(2.488rem, 2.119rem + 1.643vw, 3.433rem);
+  --kiff-text-4xl: clamp(2.986rem, 2.475rem + 2.271vw, 4.292rem);
+
+  --kiff-leading-tight: 1.2;
+  --kiff-leading-snug: 1.35;
+  --kiff-leading-normal: 1.6;
+  --kiff-weight-normal: 400;
+  --kiff-weight-medium: 500;
+  --kiff-weight-bold: 700;
+
+  /* ---- Radii, borders, shadows. ---- */
+  --kiff-radius-sm: 0.25rem;
+  --kiff-radius-md: 0.5rem;
+  --kiff-radius-lg: 0.75rem;
+  --kiff-radius-xl: 1rem;
+  --kiff-radius-full: 999px;
+  --kiff-border-width: 1px;
+
+  --kiff-shadow-color: color-mix(in oklab, var(--kiff-neutral-12) 14%, transparent);
+  --kiff-shadow-sm: 0 1px 2px var(--kiff-shadow-color);
+  --kiff-shadow-md: 0 4px 12px var(--kiff-shadow-color), 0 1px 3px var(--kiff-shadow-color);
+  --kiff-shadow-lg: 0 12px 32px var(--kiff-shadow-color), 0 2px 6px var(--kiff-shadow-color);
+
+  /* ---- Focus ring. Always visible for keyboard use, never on plain mouse clicks. ---- */
+  --kiff-focus-color: var(--kiff-accent-9);
+  --kiff-focus-width: 2px;
+  --kiff-focus-offset: 2px;
+
+  /* ---- Motion. Components shorten these to nearly zero under prefers-reduced-motion. ---- */
+  --kiff-ease: cubic-bezier(0.2, 0, 0, 1);
+  --kiff-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --kiff-duration-fast: 120ms;
+  --kiff-duration: 200ms;
+  --kiff-duration-slow: 320ms;
+
+  /* ---- Stacking order. ---- */
+  --kiff-z-sticky: 10;
+  --kiff-z-navbar: 20;
+  --kiff-z-overlay: 40;
+  --kiff-z-dialog: 50;
+  --kiff-z-popover: 60;
+  --kiff-z-toast: 70;
+
+  /* ---- Layout sizes. ---- */
+  --kiff-container: 72rem;
+  --kiff-container-narrow: 46rem;
+  --kiff-navbar-height: 4rem;
+  --kiff-sidebar-width: 16rem;
+  --kiff-rail-width: 4.5rem;
+  /* Minimum touch target: 44px. Applied to controls on coarse (touch) pointers. */
+  --kiff-touch: 2.75rem;
+
+  /*
+   * Breakpoints, as documented values. CSS variables cannot be used inside @media or
+   * @container conditions, so the components write the numbers out. Prefer container
+   * queries (@container) so a component reacts to the space it is given.
+   *   sm 40rem (640px)   md 48rem (768px)   lg 64rem (1024px)   xl 80rem (1280px)
+   * The mobile layouts start at 360px wide.
+   */
+  --kiff-bp-sm: 40rem;
+  --kiff-bp-md: 48rem;
+  --kiff-bp-lg: 64rem;
+  --kiff-bp-xl: 80rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --kiff-duration-fast: 1ms;
+    --kiff-duration: 1ms;
+    --kiff-duration-slow: 1ms;
+  }
+}
