@@ -56,7 +56,9 @@ export function toPoints(p: Pick<ChartProps, "data" | "x" | "y" | "series">): Po
 
 export function seriesOf(points: readonly PointRow[], order?: readonly string[]): string[] {
   const seen = [...new Set(points.map((d) => d.series))];
-  return order ? [...order.filter((s) => seen.includes(s)), ...seen.filter((s) => !order.includes(s))] : seen;
+  return order
+    ? [...order.filter((s) => seen.includes(s)), ...seen.filter((s) => !order.includes(s))]
+    : seen;
 }
 
 export function xValuesOf(points: readonly PointRow[]): string[] {

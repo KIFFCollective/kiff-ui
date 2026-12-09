@@ -119,7 +119,9 @@
   }
   .swatches {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(1.5rem, 1fr));
+    /* One row of 12 steps at any width, so a narrow phone never wraps two swatches onto a second row. */
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     gap: 2px;
   }
   .swatch {

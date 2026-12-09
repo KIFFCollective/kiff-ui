@@ -5,7 +5,7 @@
   import Palette from "@lucide/svelte/icons/palette";
   import Accessibility from "@lucide/svelte/icons/accessibility";
   import Gauge from "@lucide/svelte/icons/gauge";
-  import { Button, CallToAction, FeatureGrid, Hero, Section } from "@kiffcollective/ui";
+  import { Badge, Button, CallToAction, FeatureGrid, Hero, Section, StatCard } from "@kiffcollective/ui";
   import SiteShell from "../client/SiteShell.svelte";
 
   const features = [
@@ -20,6 +20,7 @@
 
 <SiteShell current="/">
   <Hero
+    fill
     eyebrow="Experiment"
     title="One look and feel for every KIFF app"
     lead="A shared UI kit made of plain CSS, Svelte 5 components and a few ready-made layouts. This site shows all of it."
@@ -27,6 +28,20 @@
     {#snippet actions()}
       <Button variant="primary" size="lg" href="/components">See the components</Button>
       <Button size="lg" href="/dashboard">Open the dashboard</Button>
+    {/snippet}
+    {#snippet visual()}
+      <!-- A real preview made from kit parts. It is a picture, so it is hidden from assistive tech and has no tab stops. -->
+      <div class="preview kiff-card" aria-hidden="true" inert>
+        <div class="preview__bar">
+          <Badge variant="success">Live</Badge>
+          <span class="kiff-text-muted">Same kit, any KIFF app</span>
+        </div>
+        <div class="preview__stats">
+          <StatCard label="Requests" value="1.28M" change="+12.5%" trend="up" icon={Gauge} />
+          <StatCard label="Active projects" value="119" change="+4" trend="up" icon={Layers} />
+          <StatCard label="Error rate" value="0.42%" change="-0.08%" trend="up" icon={ShieldCheck} />
+        </div>
+      </div>
     {/snippet}
   </Hero>
 
@@ -41,3 +56,26 @@
     </CallToAction>
   </Section>
 </SiteShell>
+
+<style>
+  .preview {
+    max-inline-size: 44rem;
+    margin-inline: auto;
+    display: grid;
+    gap: var(--kiff-space-4);
+    box-shadow: var(--kiff-shadow-md);
+  }
+  .preview__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kiff-space-2) var(--kiff-space-4);
+    font-size: var(--kiff-text-sm);
+  }
+  .preview__stats {
+    display: grid;
+    gap: var(--kiff-space-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  }
+</style>

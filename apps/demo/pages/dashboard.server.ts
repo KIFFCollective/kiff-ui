@@ -22,7 +22,13 @@ export const loader = defineHandler((c) => {
   const { rows, total, page } = applyTableQuery(PROJECTS, query, {
     searchKeys: ["name", "owner", "region", "status"],
   });
-  return { rows, total, table: { ...query, page }, requestSeries: requestsByDay(), statuses: projectsByStatus() };
+  return {
+    rows,
+    total,
+    table: { ...query, page },
+    requestSeries: requestsByDay(),
+    statuses: projectsByStatus(),
+  };
 });
 
 export const head = defineHead(() => ({ title: "Dashboard" }));

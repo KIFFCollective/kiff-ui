@@ -59,6 +59,18 @@
   justify-content: center;
   gap: var(--kiff-space-3);
 }
+.kiff-hero__visual {
+  inline-size: 100%;
+  margin-block-start: var(--kiff-space-4);
+  text-align: start;
+}
+/* A hero that owns the first screen: the next section starts below the fold. */
+.kiff-hero--fill {
+  display: grid;
+  align-content: center;
+  padding-block: var(--kiff-space-6);
+  min-block-size: calc(100svh - var(--kiff-navbar-height));
+}
 
 .kiff-features {
   display: grid;
@@ -142,6 +154,7 @@
   padding: var(--kiff-space-3);
 }
 .kiff-dashboard__main {
+  container-type: inline-size;
   min-inline-size: 0;
   padding: var(--kiff-space-5) var(--kiff-gutter) var(--kiff-space-8);
   display: flex;
@@ -305,4 +318,19 @@ p.kiff-sidebar__group-title {
   display: grid;
   gap: var(--kiff-space-4);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+/* Four stats: 4 across, then 2 by 2, then 1. Never three and one left over.
+ * The columns follow the width of the nearest container (see .kiff-container). */
+.kiff-stat-grid:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@container (inline-size < 60rem) {
+  .kiff-stat-grid:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (inline-size < 28rem) {
+  .kiff-stat-grid:has(> :nth-child(4):last-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

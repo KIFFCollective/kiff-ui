@@ -42,7 +42,7 @@
 
       <h2 style="margin-block:var(--kiff-space-7) var(--kiff-space-3)">Sparklines</h2>
       <p class="kiff-text-muted">Small, no axes. They need an accessible name that states the trend, because there is no table.</p>
-      <div class="kiff-grid" style="--kiff-grid-min:12rem">
+      <div class="kiff-grid kiff-grid--quad">
         {#each sparks as s, i (i)}
           <Card title={sparkLabels[i].split(",")[0]} level={3}>
             <Sparkline data={s} x="i" y="v" label="{sparkLabels[i]} over 14 days" colour={(i + 1) as 1 | 2 | 3 | 4} />
