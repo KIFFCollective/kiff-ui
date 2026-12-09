@@ -1,3 +1,61 @@
 # kiff-ui
 
-Working name. Shared UI kit for KIFF apps: plain CSS layer, Bits UI, layouts, charts and data table. Not published yet.
+A shared UI kit for KIFF apps: plain CSS in layers, Svelte 5 components built on [Bits UI](https://bits-ui.com), a few page layouts, and a server-driven data table. It is an experiment in keeping KIFF apps looking and behaving the same.
+
+Status: phase 1 (CSS, layouts, data table, demo). Not published to npm yet.
+
+## What is in this repo
+
+| Path | What it is |
+| --- | --- |
+| `packages/ui` | The kit, `@kiffcollective/ui`. CSS files and Svelte components. It ships as source, so there is no build step. |
+| `apps/demo` | A Void + Svelte demo site that shows every layout and component. |
+| `docs/` | `DECISIONS.md`, `ROADMAP.md`, `CONTRAST.md` (generated), screenshots and the audit report. |
+
+## Run the demo
+
+Needs Node 24.22+ or 26.12+ and pnpm 12.
+
+```sh
+pnpm install
+pnpm --filter @kiffcollective/ui-demo build
+pnpm --filter @kiffcollective/ui-demo preview   # http://localhost:4173
+pnpm test                                        # unit tests for the table helpers
+pnpm contrast                                    # colour contrast report
+```
+
+`vp dev` may fail on a known Void environment-key bug, so build and preview is the reliable way. The pages work with JavaScript turned off.
+
+## Adopt the kit in an app
+
+The app is a Void + Svelte 5 app, such as one made with Pancakes.
+
+1. Add the package. In this workspace it is `"@kiffcollective/ui": "workspace:*"`. Also add `@lucide/svelte` if you use icons yourself.
+2. Import the stylesheet once, in the root layout (`pages/layout.svelte`):
+   ```svelte
+   <script>
+     import "@kiffcollective/ui/css";
+     import { Toaster } from "@kiffcollective/ui";
+   </script>
+   {@render children()}
+   <Toaster />
+   ```
+3. Stop flash on load, in `void.config.ts`:
+   ```ts
+   import { themeInitScript } from "@kiffcollective/ui/theme";
+   export default defineConfig({
+     head: { script: [{ innerHTML: themeInitScript }], meta: [{ name: "color-scheme", content: "light dark" }] },
+   });
+   ```
+4. Use the components: `import { Navbar, Button, DataTable } from "@kiffcollective/ui"`. See `apps/demo/pages` for each layout in use.
+5. For the data table, call `parseTableQuery` and `applyTableQuery` (or build SQL from the same query) in the page loader. Import them from `@kiffcollective/ui/query`, which has no Svelte in it, so any server code can use it.
+
+### Theming
+
+- The page follows the system light or dark setting. `<html data-theme="light">` or `"dark"` forces one. `ThemeToggle` does this and remembers the choice.
+- Everything reads CSS variables that start with `--kiff-`. To change the brand colour, edit the accent hue in `packages/ui/scripts/generate-colors.mjs`, run `pnpm colors`, then `pnpm contrast`.
+- Layers, in order: `reset, tokens, base, components, utilities`. Your own unlayered CSS beats all of them.
+
+## Licence
+
+AGPL-3.0-or-later. See `LICENSE`.
