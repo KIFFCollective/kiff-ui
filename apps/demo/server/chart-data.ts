@@ -19,7 +19,11 @@ export function requestsByDay() {
     const weekday = (i + 2) % 7; // 5 and 6 are the weekend
     const base = 36 + i * 0.6 + (weekday >= 5 ? -9 : 4) + rand() * 5;
     const total = Math.round(base * 10) / 10;
-    return { day: `${i + 1} Nov`, total, cached: Math.round(total * (0.58 + rand() * 0.08) * 10) / 10 };
+    return {
+      day: `${i + 1} Nov`,
+      total,
+      cached: Math.round(total * (0.58 + rand() * 0.08) * 10) / 10,
+    };
   });
 }
 
@@ -27,7 +31,10 @@ export function requestsByDay() {
 export function projectsByStatus() {
   const counts = new Map<string, number>();
   for (const p of PROJECTS) counts.set(p.status, (counts.get(p.status) ?? 0) + 1);
-  return ["Active", "Paused", "Failing", "Archived"].map((status) => ({ status, projects: counts.get(status) ?? 0 }));
+  return ["Active", "Paused", "Failing", "Archived"].map((status) => ({
+    status,
+    projects: counts.get(status) ?? 0,
+  }));
 }
 
 /** Monthly traffic by channel (thousands of visits), for the area and stacked charts. */
@@ -61,5 +68,8 @@ export const requestsByRegion = [
 export function sparkSeries(seed: number, n = 14, start = 50, drift = 1.2) {
   const rand = seeded(seed);
   let v = start;
-  return Array.from({ length: n }, (_, i) => ({ i: String(i + 1), v: Math.round((v += (rand() - 0.42) * 8 + drift) * 10) / 10 }));
+  return Array.from({ length: n }, (_, i) => ({
+    i: String(i + 1),
+    v: Math.round((v += (rand() - 0.42) * 8 + drift) * 10) / 10,
+  }));
 }

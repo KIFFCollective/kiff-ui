@@ -7,5 +7,5 @@ export default defineConfig({
   fmt: { ignorePatterns: [".void/**", "dist/**", "test-results/**"] },
   // `vp check` type-checks .ts files only when both options are on. It does not see .svelte files.
   lint: { options: { typeAware: true, typeCheck: true } },
-  test: { include: ["test/**/*.test.ts"] },
+  test: { include: ["test/**/*.test.ts"], passWithNoTests: true },
 });
