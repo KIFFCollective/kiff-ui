@@ -53,7 +53,7 @@ The app is a Void + Svelte 5 app, such as one made with Pancakes.
 ### Theming
 
 - The page follows the system light or dark setting. `<html data-theme="light">` or `"dark"` forces one. `ThemeToggle` does this and remembers the choice.
-- Everything reads CSS variables that start with `--kiff-`. To change the brand colour, edit the accent hue in `packages/ui/scripts/generate-colors.mjs`, run `pnpm colors`, then `pnpm contrast`.
+- Everything reads CSS variables that start with `--kiff-`. To change the brand colour, edit the accent hue in `packages/ui/scripts/generate-colors.mjs`, run `pnpm colors`, then `pnpm contrast`. How the colours are made and how to tweak them: `docs/COLOURS.md`.
 - Layers, in order: `reset, tokens, base, components, utilities`. Your own unlayered CSS beats all of them.
 
 ## Licence
