@@ -4,18 +4,8 @@ import { voidSvelte } from "@void/svelte/plugin";
 
 export default defineConfig({
   plugins: [voidPlugin(), voidSvelte()],
-  fmt: {
-    ignorePatterns: [
-      "LICENSE.md",
-      "AGENTS.md",
-      "docs/TECH_STACK.md",
-      ".agents/**",
-      ".claude/**",
-      "db/migrations/**",
-      "dist/**",
-    ],
-  },
-  // `vp check` type-checks .ts files only when both options are on.
+  fmt: { ignorePatterns: [".void/**", "dist/**", "test-results/**"] },
+  // `vp check` type-checks .ts files only when both options are on. It does not see .svelte files.
   lint: { options: { typeAware: true, typeCheck: true } },
   test: { include: ["test/**/*.test.ts"] },
 });

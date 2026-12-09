@@ -10,5 +10,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["pages", "routes", "db", "server", "scripts", "test", "*.ts"]
+  "include": ["pages", "server", "test", "*.ts"]
 }

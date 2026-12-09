@@ -175,6 +175,9 @@ importers:
       '@kiffcollective/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@lucide/svelte':
+        specifier: 1.89.0
+        version: 1.89.0(svelte@5.60.2)
       svelte:
         specifier: 5.60.2
         version: 5.60.2
