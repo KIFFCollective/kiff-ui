@@ -22,5 +22,6 @@
 @import "./components/layout.css" layer(components);
 @import "./components/pricing.css" layer(components);
 @import "./components/table.css" layer(components);
+@import "./components/chart.css" layer(components);
 
 @import "./utilities.css" layer(utilities);

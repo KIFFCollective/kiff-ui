@@ -1,0 +1,61 @@
+/* Charts. The chart library paints with `currentColor` and `--ts-chart-1..6`; we point those at kit tokens. */
+
+.kiff-chart,
+.kiff-sparkline {
+  --ts-chart-1: var(--kiff-chart-1);
+  --ts-chart-2: var(--kiff-chart-2);
+  --ts-chart-3: var(--kiff-chart-3);
+  --ts-chart-4: var(--kiff-chart-4);
+  --ts-chart-5: var(--kiff-chart-5);
+  --ts-chart-6: var(--kiff-chart-6);
+  --ts-chart-tooltip-background: var(--kiff-surface-raised);
+  --ts-chart-tooltip-color: var(--kiff-text);
+  --ts-chart-tooltip-border: var(--kiff-border-width) solid var(--kiff-border-strong);
+  --ts-chart-tooltip-border-radius: var(--kiff-radius-md);
+  --ts-chart-tooltip-shadow: var(--kiff-shadow-md);
+  --ts-chart-tooltip-font: var(--kiff-text-sm) / 1.4 var(--kiff-font-sans);
+  color: var(--kiff-text-muted);
+  min-inline-size: 0;
+}
+.kiff-chart .ts-chart-host {
+  max-inline-size: 100%;
+}
+.kiff-chart svg:focus-visible,
+.kiff-chart .ts-chart:focus-visible {
+  outline: 2px solid var(--kiff-focus-color);
+  outline-offset: 2px;
+}
+.kiff-sparkline {
+  display: inline-block;
+  inline-size: 100%;
+  max-inline-size: 10rem;
+  vertical-align: middle;
+}
+
+.kiff-chart__data {
+  margin-block-start: var(--kiff-space-3);
+  font-size: var(--kiff-text-sm);
+  color: var(--kiff-text);
+}
+.kiff-chart__data summary {
+  cursor: pointer;
+  color: var(--kiff-text-muted);
+}
+.kiff-chart__table {
+  overflow-x: auto;
+  margin-block-start: var(--kiff-space-2);
+}
+.kiff-chart__table table {
+  border-collapse: collapse;
+  inline-size: 100%;
+}
+.kiff-chart__table th,
+.kiff-chart__table td {
+  padding: var(--kiff-space-1) var(--kiff-space-2);
+  text-align: end;
+  border-block-end: var(--kiff-border-width) solid var(--kiff-border);
+  white-space: nowrap;
+}
+.kiff-chart__table th:first-child {
+  text-align: start;
+}
