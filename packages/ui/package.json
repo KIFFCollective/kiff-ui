@@ -38,14 +38,14 @@
     "build": "echo \"@kiffcollective/ui ships source; the demo app builds it.\""
   },
   "dependencies": {
-    "@lucide/svelte": "1.89.0",
-    "@tanstack/charts": "1.5.0",
-    "@tanstack/svelte-charts": "1.5.0",
-    "bits-ui": "2.24.0"
+    "@lucide/svelte": "^1.89.0",
+    "@tanstack/charts": "^1.5.0",
+    "@tanstack/svelte-charts": "^1.5.0",
+    "bits-ui": "^2.24.0"
   },
   "devDependencies": {
-    "svelte": "5.60.2",
-    "vite-plus": "1.9.0"
+    "svelte": "^5.60.2",
+    "vite-plus": "^1.9.0"
   },
   "peerDependencies": {
     "svelte": "^5.0.0"
