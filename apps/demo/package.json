@@ -14,12 +14,12 @@
   },
   "dependencies": {
     "@kiffcollective/ui": "workspace:*",
-    "@lucide/svelte": "1.89.0",
-    "svelte": "5.60.2"
+    "@lucide/svelte": "^1.89.0",
+    "svelte": "^5.60.2"
   },
   "devDependencies": {
-    "@void/svelte": "1.13.1",
-    "vite-plus": "1.9.0",
-    "void": "1.13.1"
+    "@void/svelte": "^1.13.1",
+    "vite-plus": "^1.9.0",
+    "void": "^1.13.1"
   }
 }

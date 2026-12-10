@@ -37,3 +37,5 @@ Both were trialled with the same wrapper props. TanStack Charts added about 46 k
 
 ## Taste Skill is a lens, not a style guide
 We ran Taste Skill on the demo and fixed the real layout and tap size problems it found (`docs/DESIGN-REVIEW.md`). We did not adopt its palettes, fonts, hero templates or copy rules, and the marketing page rules are marked not applicable. `Hero` got opt in `fill` and `visual` props. Four item grids use container queries (`.kiff-grid--quad`, four stat cards) so they never leave an orphan card, which makes `.kiff-container` and the dashboard main inline-size containers.
+
+- 2026-12-09: Version policy: caret ranges plus the lockfile; exact pins only for holds recorded here. save-exact removed.
