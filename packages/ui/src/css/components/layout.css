@@ -179,7 +179,8 @@
   }
   .kiff-dashboard__sidebar,
   .kiff-dashboard[data-js] .kiff-dashboard__sidebar {
-    display: block;
+    display: flex;
+    flex-direction: column;
     position: sticky;
     inset-block-start: var(--kiff-navbar-height);
     block-size: calc(100dvh - var(--kiff-navbar-height));
@@ -187,12 +188,19 @@
     border-block-end: 0;
     border-inline-end: var(--kiff-border-width) solid var(--kiff-border);
   }
+  .kiff-dashboard__sidebar > .kiff-dashboard__sidebar-footer {
+    margin-block-start: auto;
+  }
   .kiff-dashboard[data-js] .kiff-dashboard__toggle--drawer {
     display: none;
   }
   .kiff-dashboard[data-js] .kiff-dashboard__toggle--rail {
     display: inline-flex;
   }
+}
+
+.kiff-dashboard__sidebar-footer {
+  padding-block-start: var(--kiff-space-4);
 }
 
 /* ---- Sidebar menu ---- */

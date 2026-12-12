@@ -3,6 +3,7 @@
   import Check from "@lucide/svelte/icons/check";
   import ChevronsUpDown from "@lucide/svelte/icons/chevrons-up-down";
 
+  import { getField } from "../field.ts";
   import type { SelectOption as Option } from "../types.ts";
   type Props = {
     items: Option[];
@@ -13,8 +14,11 @@
     disabled?: boolean;
     "aria-describedby"?: string;
     "aria-invalid"?: boolean;
+    "aria-required"?: boolean;
   };
-  let { items, value = $bindable(""), placeholder = "Search…", name, id, disabled = false, ...aria }: Props = $props();
+  let { items, value = $bindable(), placeholder = "Search…", name, id, disabled = false, ...aria }: Props = $props();
+
+  const field = getField();
 
   // The list narrows as you type. Bits UI handles keyboard use and announcements.
   let query = $state("");
@@ -25,7 +29,7 @@
 
 <Combobox.Root
   type="single"
-  bind:value
+  bind:value={() => value ?? "", (v) => (value = v)}
   {items}
   {name}
   {disabled}
@@ -34,7 +38,7 @@
   }}
 >
   <div class="kiff-combobox">
-    <Combobox.Input {id} {placeholder} oninput={(e) => (query = e.currentTarget.value)} {...aria} />
+    <Combobox.Input {...field} {...aria} id={id ?? field?.id} {placeholder} oninput={(e) => (query = e.currentTarget.value)} />
     <Combobox.Trigger aria-label="Show options">
       <ChevronsUpDown aria-hidden="true" size={16} />
     </Combobox.Trigger>

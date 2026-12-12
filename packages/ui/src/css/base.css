@@ -17,6 +17,18 @@ body {
   font-size: var(--kiff-text-base);
 }
 
+/*
+ * A page with none of the kit's layouts (sign-in, consent, an error page) still gets
+ * space around it. The layouts and full-width blocks manage their own edges.
+ */
+body:where(
+  :not(
+    :has(.kiff-dashboard, .kiff-landing, .kiff-navbar, .kiff-section, .kiff-hero, .kiff-container)
+  )
+) {
+  padding: var(--kiff-gutter);
+}
+
 /* ---- Text ---- */
 
 h1,
@@ -175,6 +187,15 @@ th {
   font-weight: var(--kiff-weight-medium);
   color: var(--kiff-text-muted);
 }
+/* A wrapper that lets a wide table scroll sideways instead of the whole page. */
+.kiff-table-scroll {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  margin-block-end: var(--kiff-space-4);
+}
+.kiff-table-scroll > table {
+  margin: 0;
+}
 
 /* ---- Forms: the same look whether or not a component wraps the control. ---- */
 
@@ -228,7 +249,14 @@ input[type="button"],
 input[type="submit"] {
   cursor: pointer;
 }
-button:not([class]) {
+/*
+ * "Bare" means the app gave it no class of its own. Svelte adds a `svelte-…` class to
+ * elements in any component with a <style> block, so that alone still counts as bare.
+ * The controls Bits UI draws as buttons (checkbox, radio, switch) are not bare.
+ */
+button:where(:not([class]), [class^="svelte-"]:not([class*=" "])):where(
+    :not([data-checkbox-root], [data-radio-group-item], [data-switch-root])
+  ) {
   padding: var(--kiff-space-2) var(--kiff-space-4);
   min-height: 2.5rem;
   background: var(--kiff-surface);
@@ -236,7 +264,9 @@ button:not([class]) {
   border-radius: var(--kiff-radius-md);
   font-weight: var(--kiff-weight-medium);
 }
-button:not([class]):hover {
+button:where(:not([class]), [class^="svelte-"]:not([class*=" "])):where(
+    :not([data-checkbox-root], [data-radio-group-item], [data-switch-root])
+  ):hover {
   background: var(--kiff-surface-hover);
 }
 
@@ -261,7 +291,9 @@ textarea:focus-visible {
 
 /* Bigger touch targets on touchscreens. */
 @media (pointer: coarse) {
-  button:not([class]),
+  button:where(:not([class]), [class^="svelte-"]:not([class*=" "])):where(
+      :not([data-checkbox-root], [data-radio-group-item], [data-switch-root])
+    ),
   input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
   select {
     min-height: var(--kiff-touch);

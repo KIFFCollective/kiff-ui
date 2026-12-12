@@ -59,7 +59,7 @@ You need your own Cloudflare account. If you have more than one, set `CLOUDFLARE
 
 The app is a Void + Svelte 5 app, such as one made with Pancakes.
 
-1. Add the package. In this workspace it is `"@kiffcollective/ui": "workspace:*"`. Also add `@lucide/svelte` if you use icons yourself.
+1. Add the package. In this workspace it is `"@kiffcollective/ui": "workspace:*"`. Outside it, see [Install from outside this repo](#install-from-outside-this-repo). Also add `@lucide/svelte` if you use icons yourself.
 2. Import the stylesheet once, in the root layout (`pages/layout.svelte`):
    ```svelte
    <script>
@@ -73,11 +73,48 @@ The app is a Void + Svelte 5 app, such as one made with Pancakes.
    ```ts
    import { themeInitScript } from "@kiffcollective/ui/theme";
    export default defineConfig({
-     head: { script: [{ innerHTML: themeInitScript }], meta: [{ name: "color-scheme", content: "light dark" }] },
+     head: {
+       script: [{ innerHTML: themeInitScript }],
+       meta: [
+         // Without this, phones show a shrunken desktop page.
+         { name: "viewport", content: "width=device-width, initial-scale=1" },
+         { name: "color-scheme", content: "light dark" },
+       ],
+     },
    });
    ```
 4. Use the components: `import { Navbar, Button, DataTable } from "@kiffcollective/ui"`. See `apps/demo/pages` for each layout in use.
 5. For the data table, call `parseTableQuery` and `applyTableQuery` (or build SQL from the same query) in the page loader. Import them from `@kiffcollective/ui/query`, which has no Svelte in it, so any server code can use it.
+
+### Install from outside this repo
+
+The kit is not on npm yet. Install a commit from GitHub, using the full commit hash:
+
+```json
+"@kiffcollective/ui": "github:KIFFCollective/kiff-ui#<commit>&path:/packages/ui"
+```
+
+There is no build step and no Vite setting is needed. The app compiles the Svelte source itself.
+
+On the first `vp dev` after an install, the first page load may return a 500 while Vite bundles new dependencies. Reload. Any dependency does this in a Void app. To avoid it, list the kit entries you import in `vite.config.ts` (optional):
+
+```ts
+const kit = ["@kiffcollective/ui", "@kiffcollective/ui/charts"];
+export default defineConfig({
+  // ...plugins
+  environments: { client: { optimizeDeps: { include: kit } }, void_worker: { optimizeDeps: { include: kit } } },
+});
+```
+
+If you added `optimizeDeps.exclude` lines for an earlier version of the kit, remove them.
+
+### Plain markup and forms
+
+- A page with no kit layout, such as sign-in, gets padding around it. Set `body { padding: 0 }` to remove it.
+- `class="kiff-prose"` spaces articles and simple forms. `class="kiff-stack"` spaces any direct children.
+- Wrap a wide plain table in `<TableScroll label="…">` so it scrolls on phones and the page does not.
+- A `<button>` with no class looks like the secondary button, also in components with a `<style>` block.
+- Inside `Field`, one `Input`, `Textarea`, `Select` or `Combobox` gets its id and error attributes by itself: `<Field label="Name" {error}><Input bind:value={name} /></Field>`.
 
 ### Theming
 

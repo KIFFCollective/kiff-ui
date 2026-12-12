@@ -68,6 +68,10 @@
     />
   {/snippet}
 
+  {#snippet sidebarFooter({ rail })}
+    {#if !rail}<Button variant="ghost" href="/signin">Sign out</Button>{/if}
+  {/snippet}
+
   <PageHeader
     title="Overview"
     description="A sample dashboard. The numbers are made up."
