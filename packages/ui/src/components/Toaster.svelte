@@ -1,6 +1,6 @@
 <script lang="ts">
   import X from "@lucide/svelte/icons/x";
-  import { toast, type ToastItem } from "../toast.svelte.ts";
+  import { toast, type ToastItem } from "../toast.svelte.js";
 </script>
 
 <!-- Render once, in the root layout. New toasts are announced politely. -->

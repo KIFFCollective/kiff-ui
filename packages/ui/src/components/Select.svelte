@@ -3,6 +3,7 @@
   import Check from "@lucide/svelte/icons/check";
   import ChevronsUpDown from "@lucide/svelte/icons/chevrons-up-down";
 
+  import { getField } from "../field.ts";
   import type { SelectOption as Option } from "../types.ts";
   type Props = {
     items: Option[];
@@ -15,10 +16,11 @@
     "aria-label"?: string;
     "aria-describedby"?: string;
     "aria-invalid"?: boolean;
+    "aria-required"?: boolean;
   };
   let {
     items,
-    value = $bindable(""),
+    value = $bindable(),
     placeholder = "Choose an option",
     name,
     id,
@@ -26,11 +28,13 @@
     ...aria
   }: Props = $props();
 
+  const field = getField();
+
   let selected = $derived(items.find((i) => i.value === value));
 </script>
 
-<Select.Root type="single" bind:value {items} {name} {disabled}>
-  <Select.Trigger {id} {...aria}>
+<Select.Root type="single" bind:value={() => value ?? "", (v) => (value = v)} {items} {name} {disabled}>
+  <Select.Trigger {...field} {...aria} id={id ?? field?.id}>
     <span>{selected?.label ?? placeholder}</span>
     <ChevronsUpDown aria-hidden="true" size={16} />
   </Select.Trigger>

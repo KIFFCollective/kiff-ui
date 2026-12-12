@@ -47,6 +47,12 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+.kiff-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--kiff-space-2);
+}
 .kiff-choices {
   display: flex;
   flex-direction: column;

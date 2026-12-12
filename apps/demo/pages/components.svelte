@@ -2,8 +2,8 @@
   import Plus from "@lucide/svelte/icons/plus";
   import Settings from "@lucide/svelte/icons/settings";
   import {
-    Accordion, Alert, Badge, Button, Card, Checkbox, Combobox, Dialog, DropdownMenu, Field, Input, Pagination,
-    RadioGroup, Section, Select, Skeleton, Switch, Tabs, Textarea, toast, Tooltip,
+    Accordion, Alert, Badge, Button, Card, Checkbox, CheckboxGroup, Combobox, Dialog, DropdownMenu, Field, Input, Pagination,
+    RadioGroup, Section, Select, Skeleton, Switch, TableScroll, Tabs, Textarea, toast, Tooltip,
   } from "@kiffcollective/ui";
   import SiteShell from "../client/SiteShell.svelte";
 
@@ -28,6 +28,7 @@
   let plan = $state("self");
   let agree = $state(false);
   let notifications = $state(true);
+  let networks = $state(["a"]);
   let name = $state("");
   let message = $state("");
   let dialogOpen = $state(false);
@@ -71,14 +72,10 @@
 
       <Card title="Text fields" level={2}>
         <Field label="Name" hint="As it appears on your invoice.">
-          {#snippet children({ id, describedby })}
-            <Input {id} bind:value={name} aria-describedby={describedby} autocomplete="name" />
-          {/snippet}
+          <Input bind:value={name} autocomplete="name" />
         </Field>
         <Field label="Email" required error="Enter an email address, like name@example.com.">
-          {#snippet children({ id, describedby, invalid })}
-            <Input {id} type="email" aria-describedby={describedby} aria-invalid={invalid} aria-required="true" value="not-an-email" />
-          {/snippet}
+          <Input type="email" value="not-an-email" />
         </Field>
         <Field label="Disabled field">
           {#snippet children({ id })}
@@ -122,6 +119,13 @@
           <Checkbox label="Disabled" disabled />
           <Checkbox label="Disabled and checked" disabled checked />
         </div>
+        <Checkbox>A label with <strong>markup</strong></Checkbox>
+        <CheckboxGroup
+          legend="Networks"
+          inline
+          items={[{ value: "a", label: "First" }, { value: "b", label: "Second" }, { value: "c", label: "Third", disabled: true }]}
+          bind:value={networks}
+        />
         <RadioGroup legend="Plan" items={plans} bind:value={plan} />
         <div class="kiff-choices">
           <Switch label="Email notifications" bind:checked={notifications} />
@@ -175,6 +179,15 @@
           <Button onclick={() => toast.show({ title: "FYI", description: "Toasts pause while you hover them.", variant: "info" })}>Info</Button>
           <Button onclick={() => toast.show({ title: "Stays until closed", duration: 0 })}>Persistent</Button>
         </div>
+      </Card>
+
+      <Card title="Plain table" level={2}>
+        <TableScroll label="Monthly figures">
+          <table>
+            <thead><tr><th>Month</th>{#each ["Posts", "Replies", "Reposts", "Likes", "Follows", "Clicks"] as h (h)}<th>{h}</th>{/each}</tr></thead>
+            <tbody><tr><th>November</th>{#each [120, 340, 56, 1204, 88, 432] as n, i (i)}<td>{n} in total</td>{/each}</tr></tbody>
+          </table>
+        </TableScroll>
       </Card>
 
       <Card title="Badge and alert" level={2}>

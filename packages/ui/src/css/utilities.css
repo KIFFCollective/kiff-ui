@@ -71,8 +71,33 @@
 .kiff-text-center {
   text-align: center;
 }
+/* Readable width and spacing for plain markup: articles, settings pages, simple forms. */
 .kiff-prose {
   max-inline-size: 65ch;
+}
+.kiff-prose > * {
+  margin-block: 0;
+}
+.kiff-prose > * + * {
+  margin-block-start: var(--kiff-space-4);
+}
+.kiff-prose > * + :is(h1, h2, h3, h4) {
+  margin-block-start: var(--kiff-space-6);
+}
+/* Forms stack: label, control and button each on their own line. */
+.kiff-prose :is(form, fieldset) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--kiff-space-3);
+}
+.kiff-prose
+  :is(form, fieldset)
+  > :is(fieldset, .kiff-field, input:not([type="checkbox"], [type="radio"]), textarea, select) {
+  align-self: stretch;
+}
+.kiff-prose :is(form, fieldset) > * {
+  margin-block: 0;
 }
 
 /* Skip link: first thing a keyboard user can reach. */

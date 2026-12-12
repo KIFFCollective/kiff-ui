@@ -22,7 +22,7 @@ const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
 const base = process.argv[2] ?? "http://localhost:4173";
 const out = path.resolve(process.argv[3] ?? "audit-out");
-const pages = ["/", "/dashboard", "/pricing", "/components", "/charts", "/tokens"];
+const pages = ["/", "/dashboard", "/pricing", "/components", "/charts", "/tokens", "/signin"];
 const name = (p) => (p === "/" ? "home" : p.slice(1));
 const viewports = { desktop: { width: 1280, height: 800 }, mobile: { width: 390, height: 844 } };
 mkdirSync(out + "/screenshots", { recursive: true });
